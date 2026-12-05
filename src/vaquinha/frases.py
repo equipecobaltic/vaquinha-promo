@@ -12,13 +12,6 @@ POR_NICHO = {
         "Tela nova, cofrinho tranquilo.", "Smartphone que cabe no bolso.",
         "Troca de celular sem drama.", "A lupa aprovou esse aparelho.",
     ],
-    "perfumes": [
-        "Cheirando bem, gastando pouco.", "Cheiro de boa compra no ar.",
-        "A lupa farejou esse perfume.", "Cofrinho gosta desse cheirinho.",
-        "Presente que cheira a economia.", "Perfume de gente que economiza.",
-        "Fragrância fina, bolso tranquilo.", "Cheirosa também é a economia.",
-        "Perfume bom sem perder o juízo.", "Farejei esse e gostei.",
-    ],
     "casa": [
         "Casa em ordem, cofrinho também.", "Lar doce lar, preço doce.",
         "Cozinha nova sem susto na conta.", "Utilidade que cabe no bolso.",
@@ -80,7 +73,6 @@ COM_DESCONTO = [
 
 PALAVRAS = {
     "celulares": ("celular", "smartphone", "galaxy", "redmi", "iphone", "moto g", "poco"),
-    "perfumes": ("perfume", "eau de", "parfum", "colônia", "colonia"),
     "suplementos": ("whey", "creatina", "creatine", "pré-treino", "pre-treino", "bcaa", "albumina"),
     "jogos": ("playstation", "ps5", "xbox", "nintendo", "dualsense", "headset", "jogo para"),
     "beleza": ("shampoo", "condicionador", "creme", "barbear", "hidratante", "sabonete", "pós-barba", "protetor solar"),

@@ -1,7 +1,8 @@
 # Livros
 # Um link por linha (Amazon, Mercado Livre...). Linhas com # são ignoradas.
 # O bot lê o preço do dia na hora de postar e não repete o mesmo produto por 14 dias.
+https://www.amazon.com.br/dp/6550970288
 https://www.amazon.com.br/dp/8550807567
-https://www.amazon.com.br/dp/8550801488
-https://www.amazon.com.br/dp/8547000240
-https://www.amazon.com.br/dp/8535214879
+https://www.amazon.com.br/dp/6555114185
+https://www.amazon.com.br/dp/6585168097
+https://www.amazon.com.br/dp/8584424482

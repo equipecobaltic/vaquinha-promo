@@ -9,7 +9,6 @@ from .parser import chave_de, identificar_loja, limpar_url
 
 NICHOS = {
     "celulares": "Celulares",
-    "perfumes": "Perfumes",
     "casa": "Itens de casa",
     "suplementos": "Suplementos (maromba)",
     "livros": "Livros",
@@ -18,7 +17,7 @@ NICHOS = {
     "beleza": "Beleza (cremes, shampoo, barbeador...)",
 }
 APELIDOS = {
-    "celular": "celulares", "perfume": "perfumes", "itens de casa": "casa", "maromba": "suplementos",
+    "celular": "celulares", "itens de casa": "casa", "maromba": "suplementos",
     "suplemento": "suplementos", "whey": "suplementos", "creatina": "suplementos", "livro": "livros",
     "comida": "comidas", "jogo": "jogos", "game": "jogos", "games": "jogos", "ps5": "jogos",
 }

@@ -1,6 +1,13 @@
-# Jogos (PS5, controles, jogos)
+# Jogos
 # Um link por linha (Amazon, Mercado Livre...). Linhas com # são ignoradas.
 # O bot lê o preço do dia na hora de postar e não repete o mesmo produto por 14 dias.
 https://www.amazon.com.br/dp/B0FY6Z7K5W
 https://www.amazon.com.br/dp/B0FHTVB7Y8
 https://www.amazon.com.br/dp/B0H6KT2RWH
+https://www.amazon.com.br/dp/B0CM9VHGY7
+https://www.amazon.com.br/dp/B087CT8PWY
+https://www.amazon.com.br/dp/B08H71MRVB
+https://www.amazon.com.br/dp/B0C2ZT6Y49
+https://www.amazon.com.br/dp/B08R8DT7X6
+https://www.amazon.com.br/dp/B0C1Q9GJY4
+https://www.amazon.com.br/dp/B0FWRGKTBX

@@ -48,7 +48,7 @@ em arquivos do repositório nem em conversas públicas.
 5. Aba **Actions** → "vaquinha-bot" → **Run workflow** para testar na hora.
 
 ## 4b. Listas por nicho
-Nichos: `celulares`, `perfumes`, `casa`, `suplementos` (maromba), `livros`, `comidas`, `jogos`, `beleza`.
+Nichos: `celulares`, `casa`, `suplementos` (maromba), `livros`, `comidas`, `jogos`, `beleza`.
 - **Pelo chat do bot:** `/add celulares <link>` (aceita vários links na mesma mensagem). `/listas` mostra quantos há em cada nicho.
 - **Ou no GitHub:** edite `listas/<nicho>.txt`, um link por linha.
 - Quando você não tem nada seu na fila, o bot pega o próximo link da lista (rodando entre os nichos),
