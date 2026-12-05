@@ -128,3 +128,14 @@ def test_legenda_com_preco_antigo():
     assert d["preco"] == 2198.70 and d["preco_antigo"] == 3999.00
     assert d["nome"] == "Samsung Galaxy A57 5G 256GB"
     assert parser.ler_legenda("R$ 50,00 https://x.co/a")["preco_antigo"] is None
+
+
+def test_extrair_amazon():
+    html = """<html><body><span id="productTitle"> Samsung A57 </span>
+    <img id="landingImage" data-old-hires="https://m.media-amazon.com/x.jpg" src="https://m/s.jpg">
+    <div class="priceToPay"><span class="a-price"><span class="a-offscreen">R$ 2.198,70</span></span></div>
+    <span class="basisPrice"><span class="a-price a-text-price"><span class="a-offscreen">R$ 3.999,00</span></span></span>
+    </body></html>"""
+    p = produto.extrair(html, "https://www.amazon.com.br/dp/B0GVSY9479")
+    assert (p.nome, p.foto, p.preco, p.preco_antigo) == (
+        "Samsung A57", "https://m.media-amazon.com/x.jpg", 2198.70, 3999.00)

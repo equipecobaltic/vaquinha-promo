@@ -41,8 +41,44 @@ def _num(v) -> float | None:
         return None
 
 
+def _preco_texto(tag) -> float | None:
+    return extrair_preco_do_texto(tag.get_text(" ", strip=True)) if tag else None
+
+
+def _amazon(soup) -> tuple[str, str, float | None, float | None]:
+    """Nome, foto, preço e preço antigo de uma página de produto da Amazon."""
+    t = soup.select_one("#productTitle")
+    nome = t.get_text(" ", strip=True) if t else ""
+    img = soup.select_one("#landingImage") or soup.select_one("#imgBlkFront")
+    foto = ""
+    if img:
+        foto = img.get("data-old-hires") or ""
+        if not foto and img.get("data-a-dynamic-image"):
+            try:
+                foto = next(iter(json.loads(img["data-a-dynamic-image"])), "")
+            except ValueError:
+                foto = ""
+        foto = foto or img.get("src", "")
+    atual = (soup.select_one("#corePriceDisplay_desktop_feature_div .priceToPay .a-offscreen")
+             or soup.select_one(".priceToPay .a-offscreen")
+             or soup.select_one("#corePrice_feature_div .a-price .a-offscreen")
+             or soup.select_one("#apex_desktop .a-price .a-offscreen")
+             or soup.select_one(".a-price:not(.a-text-price) .a-offscreen"))
+    antigo = (soup.select_one(".basisPrice .a-offscreen")
+              or soup.select_one(".a-price.a-text-price[data-a-strike] .a-offscreen")
+              or soup.select_one(".a-text-price .a-offscreen"))
+    preco, velho = _preco_texto(atual), _preco_texto(antigo)
+    if preco is not None and velho is not None and velho <= preco:
+        velho = None
+    return nome, foto, preco, velho
+
+
 def extrair(html: str, url_final: str = "") -> Produto | None:
     soup = BeautifulSoup(html, "html.parser")
+    if "amazon." in url_final:
+        nome, foto, preco, velho = _amazon(soup)
+        if nome and foto:
+            return Produto(nome=nome, foto=foto, preco=preco, preco_antigo=velho, url_final=url_final)
 
     def og(nome):
         t = soup.find("meta", property=nome) or soup.find("meta", attrs={"name": nome})
