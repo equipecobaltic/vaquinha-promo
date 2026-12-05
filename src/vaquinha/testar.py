@@ -72,4 +72,5 @@ if __name__ == "__main__":
         conferir_listas()
     else:
         for u in sys.argv[1:]:
-            testar(u)
+            print(f"[link] {u.rsplit('/', 1)[-1]} -> {conferir(u)}", flush=True)
+            time.sleep(2)
