@@ -48,7 +48,7 @@ def conferir(url: str) -> str:
     preco = f"R$ {p.preco:.2f}" if p.preco is not None else "SEM PREÇO"
     antigo = f" (antes {p.preco_antigo:.2f})" if p.preco_antigo else ""
     nota = f" nota={p.nota}" if p.nota is not None else " nota=?"
-    return f"{'APROVA ' if ok else 'REPROVA'} {motivo} | {preco}{antigo}{nota} | {p.nome[:45]}"
+    return f"{'APROVA ' if ok else 'REPROVA'} {motivo} | {preco}{antigo}{nota} | {p.nome[:45]} | FOTO {p.foto}"
 
 
 def conferir_listas():
