@@ -58,8 +58,6 @@ avisa quando vale. Não vende nada: ela guarda o seu dinheiro.
 💰 R$ 79,90  ~R$ 159,80~ (50% off)
 🛒 Loja
 👉 link de afiliado
-
-Link de afiliado: o preço pode mudar a qualquer hora.
 ```
-O aviso de afiliado no fim é obrigatório (transparência para o seguidor e
-exigência de Amazon/Shopee).
+O post não leva aviso de afiliado no rodapé. Deixe o aviso na **descrição do canal**
+(a Amazon exige: "Como Associado da Amazon, eu ganho com compras qualificadas.").

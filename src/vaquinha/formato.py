@@ -18,5 +18,4 @@ def montar_legenda(nome: str, preco: float | None, preco_antigo: float | None,
         linhas.append(linha)
     linhas.append(f"🛒 {escape(loja)}" if loja else "")
     linhas.append(f"👉 {link}")
-    linhas += ["", "<i>Link de afiliado: o preço pode mudar a qualquer hora.</i>"]
-    return "\n".join(l for i, l in enumerate(linhas) if l or i in (1, 3, len(linhas) - 2))
+    return "\n".join(l for i, l in enumerate(linhas) if l or i in (1, 3))
