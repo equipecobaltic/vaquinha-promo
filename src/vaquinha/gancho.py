@@ -7,7 +7,7 @@ import requests
 from . import config
 
 FRASES_RESERVA = [
-    "Tá barato, vai por mim.", "Meu cofrinho aprovou.", "Preço de ontem, hoje.",
+    "Tá barato, vai por mim.", "Meu cofrinho aprovou.",
     "Não deixa pra depois.", "Achei, farejei, trouxe.", "Dinheiro no bolso, produto na mão.",
     "Esse eu levaria.", "A lupa não mente.", "Desconto de verdade.",
     "Cofrinho feliz, vaca feliz.", "Promoção que vale o pasto.",
