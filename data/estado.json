@@ -5,10 +5,11 @@
   "www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH",
   "www.amazon.com.br/Celular-Samsung-Atualiza%C3%A7%C3%B5es-Android-Seguran%C3%A7a/dp/B0GVSY9479",
   "www.amazon.com.br/dp/B001SK2FEU",
-  "www.amazon.com.br/dp/B07DVJC66X"
+  "www.amazon.com.br/dp/B07DVJC66X",
+  "www.amazon.com.br/dp/6585168097"
  ],
  "dia": "2026-12-05",
- "postados_hoje": 4,
+ "postados_hoje": 5,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-11-22",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -31,8 +32,16 @@
   "www.amazon.com.br/dp/6555114185": "2026-11-22",
   "www.amazon.com.br/dp/B00P9VQCXY": "2026-11-22",
   "www.amazon.com.br/dp/B08H71MRVB": "2026-11-22",
-  "www.amazon.com.br/dp/B00IA0JINW": "2026-11-22"
+  "www.amazon.com.br/dp/B00IA0JINW": "2026-11-22",
+  "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-11-22",
+  "www.amazon.com.br/dp/B0CQKKRWMQ": "2026-11-22",
+  "www.amazon.com.br/dp/B0CMXQGND5": "2026-11-22",
+  "www.amazon.com.br/dp/6585168097": "2026-12-05",
+  "www.amazon.com.br/dp/B076BD6NM7": "2026-11-22",
+  "www.amazon.com.br/dp/B08R8DT7X6": "2026-11-22"
  },
- "nicho_idx": 0,
- "ganchos": []
+ "nicho_idx": 6,
+ "ganchos": [
+  "A lupa também lê esse."
+ ]
 }
