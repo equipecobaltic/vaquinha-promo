@@ -195,3 +195,10 @@ def test_nota_e_avaliacoes():
     s = BeautifulSoup('<div id="averageCustomerReviews"><span id="acrPopover" title="4,7 de 5 estrelas"></span>'
                       '<span id="acrCustomerReviewText">(2.853)</span></div>', "html.parser")
     assert produto._nota(s) == (4.7, 2853)
+
+
+def test_ampliar_foto_da_amazon():
+    mini = "https://m.media-amazon.com/images/I/61n+FriejZL._AC_UF350,350_QL50_.jpg"
+    assert produto.ampliar(mini) == "https://m.media-amazon.com/images/I/61n+FriejZL.jpg"
+    assert produto.ampliar("https://i/1.jpg") == "https://i/1.jpg"
+    assert produto.ampliar("https://m.media-amazon.com/images/I/ab.jpg") == "https://m.media-amazon.com/images/I/ab.jpg"

@@ -68,6 +68,14 @@ def _primeiro_preco(soup, seletores) -> float | None:
     return None
 
 
+_REDUZIDA = re.compile(r"\._[A-Z0-9_,.\-]+_(?=\.(?:jpg|jpeg|png|webp)$)", re.I)
+
+
+def ampliar(foto: str) -> str:
+    """A Amazon serve miniaturas (...._AC_UF350,350_QL50_.jpg); sem o sufixo vem o original."""
+    return _REDUZIDA.sub("", foto) if "media-amazon.com" in foto else foto
+
+
 def _nota(soup) -> tuple[float | None, int | None]:
     """Nota (ex.: 4,7 de 5) e número de avaliações; None se a página não mostrar."""
     texto = " ".join(t.get("title", "") or t.get_text(" ", strip=True)
@@ -107,6 +115,7 @@ def _amazon(soup) -> tuple[str, str, float | None, float | None]:
         foto = (m.group(1) if m and m.groups() else m.group(0)) if m else ""
     # Só o bloco "priceToPay" (preço do anúncio). Nunca os outros .a-price da página:
     # eles trazem o total parcelado, preço de outras ofertas etc.
+    foto = ampliar(foto)
     preco = _primeiro_preco(soup, (".priceToPay .a-offscreen",))
     if preco is None:  # o texto escondido costuma vir vazio: monta pelo "2.198" + "70"
         inteiro = soup.select_one(".priceToPay .a-price-whole")

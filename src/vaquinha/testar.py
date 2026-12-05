@@ -48,7 +48,12 @@ def conferir(url: str) -> str:
     preco = f"R$ {p.preco:.2f}" if p.preco is not None else "SEM PREÇO"
     antigo = f" (antes {p.preco_antigo:.2f})" if p.preco_antigo else ""
     nota = f" nota={p.nota}" if p.nota is not None else " nota=?"
-    return f"{'APROVA ' if ok else 'REPROVA'} {motivo} | {preco}{antigo}{nota} | {p.nome[:45]} | FOTO {p.foto}"
+    try:
+        h = requests.head(p.foto, timeout=15, allow_redirects=True)
+        img = f"{h.status_code}, {int(h.headers.get('content-length', 0)) // 1024} KB, {h.headers.get('content-type', '?')}"
+    except Exception as e:  # noqa: BLE001
+        img = f"erro {type(e).__name__}"
+    return f"{'APROVA ' if ok else 'REPROVA'} {motivo} | {preco}{antigo}{nota} | {p.nome[:45]} | IMG {img} | FOTO {p.foto}"
 
 
 def conferir_listas():
