@@ -139,3 +139,15 @@ def test_extrair_amazon():
     p = produto.extrair(html, "https://www.amazon.com.br/dp/B0GVSY9479")
     assert (p.nome, p.foto, p.preco, p.preco_antigo) == (
         "Samsung A57", "https://m.media-amazon.com/x.jpg", 2198.70, 3999.00)
+
+
+def test_amazon_preco_vem_do_priceToPay_e_nunca_do_total_parcelado():
+    html = """<html><body><span id="title">Samsung A57</span>
+    <img id="main-image" src="https://m.media-amazon.com/images/I/x.jpg">
+    <div class="priceToPay"><span class="a-price"><span class="a-offscreen"></span>
+      <span class="a-price-whole">2.198<span class="a-price-decimal">,</span></span><span class="a-price-fraction">70</span></span></div>
+    <span class="a-price"><span class="a-offscreen">R$&nbsp;2.443,00</span></span></body></html>"""
+    p = produto.extrair(html, "https://www.amazon.com.br/dp/B0GVSY9479")
+    assert p.preco == 2198.70
+    sem = html.replace('class="priceToPay"', 'class="outro"')
+    assert produto.extrair(sem, "https://www.amazon.com.br/dp/B0GVSY9479").preco is None

@@ -87,20 +87,17 @@ def _amazon(soup) -> tuple[str, str, float | None, float | None]:
     if not foto:  # última chance: a 1ª imagem grande do produto embutida na página
         m = re.search(r'"hiRes"\s*:\s*"(https://[^"]+)"', str(soup)) or _IMG_I.search(str(soup))
         foto = (m.group(1) if m and m.groups() else m.group(0)) if m else ""
-    preco = _primeiro_preco(soup, (
-        "#corePriceDisplay_desktop_feature_div .priceToPay .a-offscreen", ".priceToPay .a-offscreen",
-        "#corePrice_feature_div .a-price .a-offscreen", "#apex_desktop .a-price .a-offscreen",
-        ".a-price:not(.a-text-price) .a-offscreen"))
-    if preco is None:  # monta pelo "2.198" + "70" quando o texto escondido vem vazio
-        inteiro = soup.select_one(".priceToPay .a-price-whole") or soup.select_one(
-            ".a-price:not(.a-text-price) .a-price-whole")
+    # Só o bloco "priceToPay" (preço do anúncio). Nunca os outros .a-price da página:
+    # eles trazem o total parcelado, preço de outras ofertas etc.
+    preco = _primeiro_preco(soup, (".priceToPay .a-offscreen",))
+    if preco is None:  # o texto escondido costuma vir vazio: monta pelo "2.198" + "70"
+        inteiro = soup.select_one(".priceToPay .a-price-whole")
         if inteiro:
             frac = inteiro.parent.select_one(".a-price-fraction")
-            txt = re.sub(r"[^\d.,]", "", inteiro.get_text()).rstrip(",.")
+            txt = re.sub(r"[^\d.]", "", inteiro.get_text())
             preco = _num_br(f"{txt},{frac.get_text(strip=True) if frac else '00'}")
     velho = _primeiro_preco(soup, (".basisPrice .a-offscreen",
-                                   ".a-price.a-text-price[data-a-strike] .a-offscreen",
-                                   ".a-text-price .a-offscreen"))
+                                   ".a-price.a-text-price[data-a-strike] .a-offscreen"))
     if preco is not None and velho is not None and velho <= preco:
         velho = None
     return nome, foto, preco, velho
