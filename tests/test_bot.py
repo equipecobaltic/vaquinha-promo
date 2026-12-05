@@ -91,8 +91,8 @@ def test_legenda_de_foto_do_dono():
 
 def test_limpar_url_amazon_e_nome_pelo_link():
     u = "https://www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH/ref=sr_1_1?crid=3J&qid=1"
-    assert parser.limpar_url(u) == "https://www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH"
-    assert parser.nome_pelo_link(parser.limpar_url(u)) == "Grand Theft Auto VI PlayStation"
+    assert parser.limpar_url(u) == "https://www.amazon.com.br/dp/B0H6KT2RWH"
+    assert parser.nome_pelo_link(u) == "Grand Theft Auto VI PlayStation"
 
 
 def test_telegram_tenta_de_novo_quando_conexao_cai(monkeypatch):

@@ -38,7 +38,7 @@ def extrair_preco_do_texto(texto: str) -> float | None:
     return float(m.group(1).replace(".", "").replace(",", "."))
 
 
-_AMAZON_DP = re.compile(r"^(https?://[^/]+/(?:[^/]+/)?dp/[A-Z0-9]{10})", re.I)
+_AMAZON_DP = re.compile(r"^(https?://[^/]+)/(?:[^/]+/)?(?:dp|gp/product)/([A-Z0-9]{10})", re.I)
 _MARCAS = ("🐮", "🛒", "💰", "👉", "link de afiliado")
 
 
@@ -46,7 +46,7 @@ def limpar_url(url: str) -> str:
     """Tira rastreadores (?crid=..., ref=...) do link. Amazon fica em .../dp/ASIN."""
     m = _AMAZON_DP.match(url)
     if m:
-        return m.group(1)
+        return f"{m.group(1)}/dp/{m.group(2).upper()}"  # o nome no endereço é dispensável
     p = urlparse(url)
     return f"{p.scheme}://{p.netloc}{p.path}"
 

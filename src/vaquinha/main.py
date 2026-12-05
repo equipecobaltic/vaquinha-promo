@@ -53,7 +53,7 @@ def _foto_manual(est: Estado, chat, file_id: str, legenda: str):
         telegram.responder(chat, f"Não conheço essa loja: {url}")
         return
     limpo = limpar_url(url)
-    item = {"chave": chave_de(limpo), "nome": dados["nome"] or nome_pelo_link(limpo),
+    item = {"chave": chave_de(limpo), "nome": dados["nome"] or nome_pelo_link(url),
             "foto": file_id, "preco": dados["preco"], "preco_antigo": dados["preco_antigo"],
             "link": afiliado.aplicar(loja, limpo), "loja": NOMES_LOJA.get(loja, ""),
             "gancho": dados["gancho"]}
