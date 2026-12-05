@@ -63,8 +63,12 @@ def conferir_listas():
     from . import listas
     for nicho in listas.NICHOS:
         for url in listas.ler(nicho):
-            print(f"[{nicho}] {url.rsplit('/', 1)[-1]} -> {conferir(url)}", flush=True)
-            time.sleep(2)
+            r = conferir(url)
+            if "NÃO LEU" in r:
+                time.sleep(12)
+                r = conferir(url)
+            print(f"[{nicho}] {url.rsplit('/', 1)[-1]} -> {r}", flush=True)
+            time.sleep(6)
 
 
 if __name__ == "__main__":
