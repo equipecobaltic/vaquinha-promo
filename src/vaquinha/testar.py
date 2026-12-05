@@ -53,7 +53,10 @@ def conferir(url: str) -> str:
         img = f"{h.status_code}, {int(h.headers.get('content-length', 0)) // 1024} KB, {h.headers.get('content-type', '?')}"
     except Exception as e:  # noqa: BLE001
         img = f"erro {type(e).__name__}"
-    return f"{'APROVA ' if ok else 'REPROVA'} {motivo} | {preco}{antigo}{nota} | {p.nome[:45]} | IMG {img} | FOTO {p.foto}"
+    from . import gancho as g
+    desc = round((1 - p.preco / p.preco_antigo) * 100) if p.preco and p.preco_antigo else None
+    frase, origem = g.gerar(p.nome, None, "Amazon", desc)
+    return f"{'APROVA ' if ok else 'REPROVA'} GANCHO[{origem}]: {frase} {motivo} | {preco}{antigo}{nota} | {p.nome[:45]} | IMG {img} | FOTO {p.foto}"
 
 
 def conferir_listas():

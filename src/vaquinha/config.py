@@ -2,7 +2,7 @@ import os
 
 
 def _env(nome: str, padrao: str = "") -> str:
-    return os.environ.get(nome, padrao).strip()
+    return (os.environ.get(nome) or padrao).strip()  # variável vazia = usa o padrão
 
 
 TELEGRAM_TOKEN = _env("TELEGRAM_BOT_TOKEN")

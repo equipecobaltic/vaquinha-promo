@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 PADRAO = {"offset": 0, "fila": [], "postados": [], "dia": "", "postados_hoje": 0,
-          "lista_post": {}, "nicho_idx": 0}
+          "lista_post": {}, "nicho_idx": 0, "ganchos": []}
 
 
 class Estado:
@@ -46,6 +46,9 @@ class Estado:
             return False
         self.dados["fila"].append(item)
         return True
+
+    def lembrar_gancho(self, frase: str):
+        self.dados["ganchos"] = (self.dados["ganchos"] + [frase])[-30:]
 
     def enfileirar_lista(self, item: dict) -> bool:
         """Itens de lista podem repetir (com intervalo); só não podem estar já na fila."""

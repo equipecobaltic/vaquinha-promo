@@ -202,3 +202,50 @@ def test_ampliar_foto_da_amazon():
     assert produto.ampliar(mini) == "https://m.media-amazon.com/images/I/61n+FriejZL.jpg"
     assert produto.ampliar("https://i/1.jpg") == "https://i/1.jpg"
     assert produto.ampliar("https://m.media-amazon.com/images/I/ab.jpg") == "https://m.media-amazon.com/images/I/ab.jpg"
+
+
+def test_frases_prontas_seguem_as_regras():
+    from vaquinha import frases, gancho
+    for nicho, banco in {**frases.POR_NICHO, "desconto": frases.COM_DESCONTO}.items():
+        assert len(banco) >= 6
+        for f in banco:
+            assert gancho.validar(f, []) == f, (nicho, f)     # ≤6 palavras, sem número/emoji/urgência
+
+
+def test_inferir_nicho_e_escolha_sem_repetir():
+    from vaquinha import frases, gancho
+    assert frases.inferir_nicho("Creatina Monohidratada 300g") == "suplementos"
+    assert frases.inferir_nicho("Samsung Galaxy A57 5g") == "celulares"
+    assert frases.inferir_nicho("Coisa desconhecida") == "geral"
+    usados = list(frases.POR_NICHO["jogos"][:-1])
+    assert gancho._pronta("jogos", None, usados) == frases.POR_NICHO["jogos"][-1]
+
+
+def test_validar_barra_frase_ruim():
+    from vaquinha import gancho
+    assert gancho.validar("Corre que acaba!", []) == ""
+    assert gancho.validar("Só R$ 99 hoje.", []) == ""
+    assert gancho.validar("Levanta peso, não o preço", []) == "Levanta peso, não o preço."
+    assert gancho.validar("Uma frase bem longa demais para o gancho aqui", []) == ""
+    assert gancho.validar("Meu cofrinho aprovou.", ["meu cofrinho aprovou"]) == ""
+    assert gancho.validar("Bom demais 🐮", []) == ""
+
+
+def test_ia_usada_quando_ha_chave_e_cai_no_plano_b(monkeypatch):
+    from vaquinha import gancho
+    monkeypatch.setattr(config, "ANTHROPIC_KEY", "x")
+    monkeypatch.setattr(gancho, "_pedir_a_ia", lambda *a: "  \"Levanta peso, não o preço.\" ")
+    assert gancho.gerar("Creatina 300g", "suplementos") == ("Levanta peso, não o preço.", "ia")
+    monkeypatch.setattr(gancho, "_pedir_a_ia", lambda *a: "CORRE QUE ACABA!!!")   # fora das regras 2x
+    f, o = gancho.gerar("Creatina 300g", "suplementos")
+    assert o == "pronta" and f in __import__("vaquinha.frases", fromlist=["x"]).POR_NICHO["suplementos"]
+    def cai(*a): raise RuntimeError("sem rede")
+    monkeypatch.setattr(gancho, "_pedir_a_ia", cai)
+    assert gancho.gerar("Creatina 300g")[1] == "pronta"
+    monkeypatch.setattr(config, "ANTHROPIC_KEY", "")
+    assert gancho.gerar("Creatina 300g")[1] == "pronta"
+
+
+def test_config_variavel_vazia_usa_padrao(monkeypatch):
+    monkeypatch.setenv("QUALQUER_X", "")
+    assert config._env("QUALQUER_X", "padrao") == "padrao"

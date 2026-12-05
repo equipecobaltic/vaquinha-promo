@@ -95,7 +95,7 @@ def reabastecer_shopee(est: Estado, minimo: int = 6, quanto: int = 10):
         adicionados += est.enfileirar(o)
 
 
-def montar_item(item: dict) -> tuple[str, str | None, str, float | None] | None:
+def montar_item(item: dict, recentes: list[str] | None = None) -> tuple[str, str | None, str, float | None] | None:
     """Devolve (legenda, foto, chave) ou None se não deu para ler o produto."""
     if "nome" in item:  # já veio pronto (Shopee)
         nome, foto, preco, antigo = item["nome"], item["foto"], item["preco"], item["preco_antigo"]
@@ -112,9 +112,19 @@ def montar_item(item: dict) -> tuple[str, str | None, str, float | None] | None:
         nome, foto, preco, antigo = p.nome, p.foto, p.preco, p.preco_antigo
         link = afiliado.aplicar(item["loja"], p.url_final or item["url"])
         loja = NOMES_LOJA.get(item["loja"], "")
-    legenda = formato.montar_legenda(nome, preco, antigo, link,
-                                     item.get("gancho") or gancho.gerar(nome), loja)
+    desconto = round((1 - preco / antigo) * 100) if preco and antigo and antigo > preco else None
+    frase = item.get("gancho")
+    origem = "manual"
+    if not frase:
+        frase, origem = gancho.gerar(nome, item.get("nicho"), loja, desconto, recentes)
+    print(f"[gancho] ({origem}) {frase}")
+    legenda = formato.montar_legenda(nome, preco, antigo, link, frase, loja)
     return legenda, foto, item["chave"], preco
+
+
+def gancho_usado(legenda: str) -> str:
+    """Pega a frase da primeira linha da legenda ('🐮 <i>frase</i>')."""
+    return legenda.splitlines()[0].replace("🐮", "").replace("<i>", "").replace("</i>", "").strip()
 
 
 def ciclo(agora: datetime | None = None):
@@ -141,7 +151,7 @@ def ciclo(agora: datetime | None = None):
         if not item:
             break
         try:
-            pronto = montar_item(item)
+            pronto = montar_item(item, est.dados["ganchos"])
         except Exception as e:  # noqa: BLE001
             print(f"[erro] {item.get('url') or item['chave']}: {e}")
             pronto = None
@@ -168,6 +178,7 @@ def ciclo(agora: datetime | None = None):
         if item.get("da_lista"):
             listas.marcar(est, chave, hoje)
         est.registrar_post(chave)
+        est.lembrar_gancho(gancho_usado(legenda))
         postados += 1
     est.salvar()
     print(f"[ciclo] hoje={est.postados_hoje} fila={len(est.dados['fila'])}")

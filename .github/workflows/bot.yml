@@ -37,6 +37,8 @@ jobs:
         env:
           PYTHONPATH: src
           LINKS: ${{ inputs.testar_link }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODELO_GANCHO: ${{ vars.MODELO_GANCHO }}
         run: python -m vaquinha.testar $LINKS
       - name: Rodar um ciclo
         if: inputs.testar_link == ''
