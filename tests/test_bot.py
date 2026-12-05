@@ -1,0 +1,80 @@
+from datetime import datetime
+
+from vaquinha import afiliado, agenda, config, estado, formato, parser, produto
+
+
+def test_achar_links_limpa_pontuacao_e_duplicados():
+    t = "olha https://amzn.to/abc, e https://amzn.to/abc. tbm https://shp.ee/x)"
+    assert parser.achar_links(t) == ["https://amzn.to/abc", "https://shp.ee/x"]
+
+
+def test_identificar_loja():
+    assert parser.identificar_loja("https://www.amazon.com.br/dp/B0") == "amazon"
+    assert parser.identificar_loja("https://s.shopee.com.br/abc") == "shopee"
+    assert parser.identificar_loja("https://produto.mercadolivre.com.br/MLB-1") == "mercadolivre"
+    assert parser.identificar_loja("https://fakeamazon.com.br.evil.com/x") is None
+
+
+def test_preco_do_texto():
+    assert parser.extrair_preco_do_texto("por apenas R$ 1.299,90 hoje") == 1299.90
+    assert parser.extrair_preco_do_texto("sem preço") is None
+
+
+def test_legenda():
+    l = formato.montar_legenda("Fone X", 79.9, 159.8, "https://x.co/1", "Esse eu levaria.", "Amazon")
+    assert "R$ 79,90" in l and "50% off" in l and "https://x.co/1" in l
+    assert l.startswith("🐮 <i>Esse eu levaria.</i>")
+
+
+def test_legenda_escapa_html_e_sem_preco():
+    l = formato.montar_legenda("A <b>&</b>", None, None, "https://x.co", "Oi")
+    assert "&lt;b&gt;" in l and "💰" not in l
+
+
+def test_afiliado_amazon(monkeypatch):
+    monkeypatch.setattr(config, "AMAZON_TAG", "vaca-20")
+    u = afiliado.amazon("https://www.amazon.com.br/dp/B0?ref=x&tag=outro&th=1")
+    assert "tag=vaca-20" in u and "tag=outro" not in u and "ref=" not in u
+
+
+def test_afiliado_sem_config_mantem_link(monkeypatch):
+    monkeypatch.setattr(config, "ML_TOOL", "")
+    assert afiliado.mercadolivre("https://x.com/p") == "https://x.com/p"
+
+
+def test_agenda_fora_do_horario_nao_posta():
+    assert agenda.posts_neste_ciclo(datetime(2026, 1, 1, 3, 0), 0, 10) == 0
+    assert agenda.posts_neste_ciclo(datetime(2026, 1, 1, 22, 0), 0, 10) == 0
+
+
+def test_agenda_respeita_limite_e_fila():
+    assert agenda.posts_neste_ciclo(datetime(2026, 1, 1, 21, 30), 20, 10) == 0
+    assert agenda.posts_neste_ciclo(datetime(2026, 1, 1, 12, 0), 0, 0) == 0
+
+
+def test_agenda_fecha_20_posts_no_dia():
+    total = 0
+    for h in range(8, 22):
+        for m in (0, 30):
+            total += agenda.posts_neste_ciclo(datetime(2026, 1, 1, h, m), total, 99)
+    assert total == 20
+
+
+def test_estado_dedupe_e_dia(tmp_path):
+    e = estado.Estado(tmp_path / "e.json")
+    assert e.enfileirar({"chave": "a"}) and not e.enfileirar({"chave": "a"})
+    e.registrar_post("b")
+    assert not e.enfileirar({"chave": "b"})
+    e.salvar()
+    e2 = estado.Estado(tmp_path / "e.json")
+    assert e2.postados_hoje == 1 and len(e2.dados["fila"]) == 1
+
+
+def test_extrair_produto_og_e_jsonld():
+    html = """<html><head><meta property="og:title" content="Panela"/>
+    <meta property="og:image" content="https://i/p.jpg"/>
+    <script type="application/ld+json">{"@type":"Product","offers":{"price":"89.90"}}</script>
+    </head></html>"""
+    p = produto.extrair(html)
+    assert (p.nome, p.foto, p.preco) == ("Panela", "https://i/p.jpg", 89.90)
+    assert produto.extrair("<html></html>") is None

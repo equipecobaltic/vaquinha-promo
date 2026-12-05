@@ -1,0 +1,73 @@
+"""Lê foto, nome e preço de uma página de produto (og:tags + JSON-LD)."""
+import json
+import re
+from dataclasses import dataclass
+
+import requests
+from bs4 import BeautifulSoup
+
+from .parser import extrair_preco_do_texto
+
+UA = ("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/124.0 Mobile Safari/537.36")
+
+
+@dataclass
+class Produto:
+    nome: str
+    foto: str
+    preco: float | None
+    preco_antigo: float | None
+    url_final: str
+
+
+def _jsonld(soup) -> list[dict]:
+    achados = []
+    for tag in soup.find_all("script", type="application/ld+json"):
+        try:
+            dado = json.loads(tag.string or "")
+        except ValueError:
+            continue
+        for d in (dado if isinstance(dado, list) else [dado]):
+            if isinstance(d, dict) and d.get("@type") == "Product":
+                achados.append(d)
+    return achados
+
+
+def _num(v) -> float | None:
+    try:
+        return float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def extrair(html: str, url_final: str = "") -> Produto | None:
+    soup = BeautifulSoup(html, "html.parser")
+
+    def og(nome):
+        t = soup.find("meta", property=nome) or soup.find("meta", attrs={"name": nome})
+        return (t.get("content") or "").strip() if t else ""
+
+    nome, foto, preco = og("og:title"), og("og:image"), None
+    for p in _jsonld(soup):
+        nome = nome or p.get("name", "")
+        img = p.get("image")
+        foto = foto or (img[0] if isinstance(img, list) and img else img or "")
+        ofertas = p.get("offers")
+        ofertas = ofertas[0] if isinstance(ofertas, list) and ofertas else ofertas
+        if isinstance(ofertas, dict):
+            preco = _num(ofertas.get("price") or ofertas.get("lowPrice"))
+    preco = preco or _num(og("product:price:amount")) or _num(og("og:price:amount"))
+    if preco is None:
+        preco = extrair_preco_do_texto(og("og:description"))
+    if not nome or not foto:
+        return None
+    return Produto(nome=nome, foto=foto, preco=preco, preco_antigo=None, url_final=url_final)
+
+
+def buscar(url: str, timeout: int = 20) -> Produto | None:
+    r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR"},
+                     timeout=timeout, allow_redirects=True)
+    if r.status_code != 200:
+        return None
+    return extrair(r.text, r.url)
