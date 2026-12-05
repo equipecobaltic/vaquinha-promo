@@ -174,3 +174,24 @@ def test_listas_adicionar_rodar_e_cooldown(tmp_path, monkeypatch):
     assert listas.proximo_item(est, date(2026, 12, 25))["nicho"] in ("celulares", "livros")
     listas.marcar(est, a["chave"], hoje, falhou=True)        # falha: tenta de novo no dia seguinte
     assert listas.proximo_item(est, date(2026, 12, 6)) is not None
+
+
+def test_filtro_de_qualidade(monkeypatch):
+    from vaquinha import filtro
+    monkeypatch.setattr(config, "MIN_DESCONTO", 15)
+    monkeypatch.setattr(config, "MIN_NOTA", 4.3)
+    P = produto.Produto
+    base = dict(foto="f", url_final="u")
+    assert filtro.aprova(P(nome="A", preco=80, preco_antigo=100, nota=4.6, **base))[0]
+    assert filtro.aprova(P(nome="A", preco=80, preco_antigo=100, nota=None, **base))[0]   # nota desconhecida passa
+    assert not filtro.aprova(P(nome="A", preco=95, preco_antigo=100, nota=4.8, **base))[0]  # só 5%
+    assert not filtro.aprova(P(nome="A", preco=80, preco_antigo=None, nota=4.8, **base))[0]  # sem preço antigo
+    assert not filtro.aprova(P(nome="A", preco=80, preco_antigo=100, nota=4.0, **base))[0]  # nota baixa
+    assert not filtro.aprova(P(nome="A", preco=None, preco_antigo=100, **base))[0]          # sem preço
+
+
+def test_nota_e_avaliacoes():
+    from bs4 import BeautifulSoup
+    s = BeautifulSoup('<div id="averageCustomerReviews"><span id="acrPopover" title="4,7 de 5 estrelas"></span>'
+                      '<span id="acrCustomerReviewText">(2.853)</span></div>', "html.parser")
+    assert produto._nota(s) == (4.7, 2853)

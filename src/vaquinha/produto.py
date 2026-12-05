@@ -19,6 +19,8 @@ class Produto:
     preco: float | None
     preco_antigo: float | None
     url_final: str
+    nota: float | None = None
+    avaliacoes: int | None = None
 
 
 def _jsonld(soup) -> list[dict]:
@@ -66,6 +68,22 @@ def _primeiro_preco(soup, seletores) -> float | None:
     return None
 
 
+def _nota(soup) -> tuple[float | None, int | None]:
+    """Nota (ex.: 4,7 de 5) e número de avaliações; None se a página não mostrar."""
+    texto = " ".join(t.get("title", "") or t.get_text(" ", strip=True)
+                     for t in soup.select("#acrPopover, [data-hook=rating-out-of-text], .a-icon-star .a-icon-alt, "
+                                          "i.a-icon-star-small, #averageCustomerReviews"))
+    m = re.search(r"(\d[.,]\d)\s*de\s*5", texto) or re.search(r"(\d[.,]\d)\s*de\s*5", soup.get_text(" "))
+    nota = float(m.group(1).replace(",", ".")) if m else None
+    c = soup.select_one("#acrCustomerReviewText")
+    m2 = re.search(r"([\d.]+)", c.get_text()) if c else None
+    if not m2:
+        m2 = re.search(r"\(([\d.]{1,9})\)", soup.select_one("#averageCustomerReviews").get_text(" ")) \
+            if soup.select_one("#averageCustomerReviews") else None
+    avals = int(m2.group(1).replace(".", "")) if m2 and m2.group(1).replace(".", "").isdigit() else None
+    return nota, avals
+
+
 def _amazon(soup) -> tuple[str, str, float | None, float | None]:
     """Nome, foto, preço e preço antigo de uma página de produto da Amazon."""
     t = soup.select_one("#productTitle") or soup.select_one("#title") or soup.select_one("h1")
@@ -108,7 +126,9 @@ def extrair(html: str, url_final: str = "") -> Produto | None:
     if "amazon." in url_final:
         nome, foto, preco, velho = _amazon(soup)
         if nome and foto:
-            return Produto(nome=nome, foto=foto, preco=preco, preco_antigo=velho, url_final=url_final)
+            nota, avals = _nota(soup)
+            return Produto(nome=nome, foto=foto, preco=preco, preco_antigo=velho, url_final=url_final,
+                           nota=nota, avaliacoes=avals)
 
     def og(nome):
         t = soup.find("meta", property=nome) or soup.find("meta", attrs={"name": nome})

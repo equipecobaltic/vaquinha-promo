@@ -3,7 +3,7 @@ import os
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import afiliado, agenda, config, formato, gancho, listas, produto, shopee, telegram
+from . import afiliado, agenda, config, filtro, formato, gancho, listas, produto, shopee, telegram
 from .estado import Estado
 from .parser import achar_links, chave_de, identificar_loja, ler_legenda, limpar_url, nome_pelo_link
 
@@ -104,6 +104,11 @@ def montar_item(item: dict) -> tuple[str, str | None, str, float | None] | None:
         p = produto.buscar(item["url"])
         if not p:
             return None
+        if item.get("da_lista"):
+            ok, motivo = filtro.aprova(p)
+            print(f"[lista] {item['url'].rsplit('/', 1)[-1]}: {'aprovado' if ok else 'reprovado'} ({motivo})")
+            if not ok:
+                return None
         nome, foto, preco, antigo = p.nome, p.foto, p.preco, p.preco_antigo
         link = afiliado.aplicar(item["loja"], p.url_final or item["url"])
         loja = NOMES_LOJA.get(item["loja"], "")
