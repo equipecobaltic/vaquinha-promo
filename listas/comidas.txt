@@ -1,3 +1,8 @@
 # Comidas
 # Um link por linha (Amazon, Mercado Livre...). Linhas com # são ignoradas.
 # O bot lê o preço do dia na hora de postar e não repete o mesmo produto por 14 dias.
+https://www.amazon.com.br/dp/B08951F8JT
+https://www.amazon.com.br/dp/B07X94QLC3
+https://www.amazon.com.br/dp/B07YL9WPJ3
+https://www.amazon.com.br/dp/B0BRJT1LVX
+https://www.amazon.com.br/dp/B0CJ9YJYHS

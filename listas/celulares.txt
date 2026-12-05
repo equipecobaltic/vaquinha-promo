@@ -1,3 +1,8 @@
 # Celulares
 # Um link por linha (Amazon, Mercado Livre...). Linhas com # são ignoradas.
 # O bot lê o preço do dia na hora de postar e não repete o mesmo produto por 14 dias.
+https://www.amazon.com.br/dp/B0FPYS7W21
+https://www.amazon.com.br/dp/B0FPPCBRML
+https://www.amazon.com.br/dp/B0GH2MYVGG
+https://www.amazon.com.br/dp/B0GVSY9479
+https://www.amazon.com.br/dp/B0GP8FM414

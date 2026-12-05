@@ -1,3 +1,8 @@
 # Beleza (cremes, shampoo, barbeador...)
 # Um link por linha (Amazon, Mercado Livre...). Linhas com # são ignoradas.
 # O bot lê o preço do dia na hora de postar e não repete o mesmo produto por 14 dias.
+https://www.amazon.com.br/dp/B00IA0JINW
+https://www.amazon.com.br/dp/B010166VLY
+https://www.amazon.com.br/dp/B07DFYH99Z
+https://www.amazon.com.br/dp/B00DT3QNKQ
+https://www.amazon.com.br/dp/B07GQYB3X6

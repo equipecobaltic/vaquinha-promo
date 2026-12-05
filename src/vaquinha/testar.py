@@ -1,5 +1,6 @@
 """Teste de leitura de links: mostra o que o bot enxerga, sem publicar nada."""
 import sys
+import time
 
 import requests
 
@@ -34,6 +35,30 @@ def testar(url: str):
               f" | preço antigo={p.preco_antigo}")
 
 
+def conferir(url: str) -> str:
+    """Uma linha por link: 'OK | preço | nome' ou o motivo da falha."""
+    try:
+        p = produto.buscar(url)
+    except Exception as e:  # noqa: BLE001
+        return f"ERRO ({type(e).__name__})"
+    if not p:
+        return "NÃO LEU"
+    preco = f"R$ {p.preco:.2f}" if p.preco is not None else "SEM PREÇO"
+    antigo = f" (antes {p.preco_antigo:.2f})" if p.preco_antigo else ""
+    return f"{'OK ' if p.preco is not None else 'SEM'} | {preco}{antigo} | {p.nome[:60]}"
+
+
+def conferir_listas():
+    from . import listas
+    for nicho in listas.NICHOS:
+        for url in listas.ler(nicho):
+            print(f"[{nicho}] {url.rsplit('/', 1)[-1]} -> {conferir(url)}", flush=True)
+            time.sleep(2)
+
+
 if __name__ == "__main__":
-    for u in sys.argv[1:]:
-        testar(u)
+    if sys.argv[1:] == ["listas"]:
+        conferir_listas()
+    else:
+        for u in sys.argv[1:]:
+            testar(u)
