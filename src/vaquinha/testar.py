@@ -7,7 +7,7 @@ from . import produto
 
 
 def testar(url: str):
-    for nome_ua, ua in (("computador", produto.UA_PC), ("celular", produto.UA)):
+    for nome_ua, ua in (("celular", produto.UA),):
         print(f"\n=== {url}  [{nome_ua}]")
         try:
             r = requests.get(url, headers={"User-Agent": ua, "Accept-Language": "pt-BR"},
@@ -23,6 +23,8 @@ def testar(url: str):
         print("  <title>:", (sopa.title.get_text(strip=True)[:70] if sopa.title else "nenhum"))
         for sel in ("#productTitle", "#title", "h1", "#landingImage", "#main-image", "img.a-dynamic-image"):
             print(f"  seletor {sel}: {'achou' if sopa.select_one(sel) else 'não'}")
+        for sel in (".priceToPay .a-offscreen", ".priceToPay .a-price-whole", ".a-price .a-offscreen"):
+            print(f"  textos de {sel}:", [t.get_text(' ', strip=True)[:25] for t in sopa.select(sel)[:4]])
         p = produto.extrair(r.text, r.url) if r.status_code == 200 else None
         if not p:
             print("RESULTADO: não consegui ler nome e foto.")

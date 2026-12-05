@@ -50,6 +50,22 @@ def _preco_texto(tag) -> float | None:
     return extrair_preco_do_texto(tag.get_text(" ", strip=True)) if tag else None
 
 
+def _num_br(txt: str) -> float | None:
+    try:
+        return float(txt.replace(".", "").replace(",", "."))
+    except ValueError:
+        return None
+
+
+def _primeiro_preco(soup, seletores) -> float | None:
+    for sel in seletores:
+        for tag in soup.select(sel):
+            v = _preco_texto(tag)
+            if v is not None:
+                return v
+    return None
+
+
 def _amazon(soup) -> tuple[str, str, float | None, float | None]:
     """Nome, foto, preço e preço antigo de uma página de produto da Amazon."""
     t = soup.select_one("#productTitle") or soup.select_one("#title") or soup.select_one("h1")
@@ -71,15 +87,20 @@ def _amazon(soup) -> tuple[str, str, float | None, float | None]:
     if not foto:  # última chance: a 1ª imagem grande do produto embutida na página
         m = re.search(r'"hiRes"\s*:\s*"(https://[^"]+)"', str(soup)) or _IMG_I.search(str(soup))
         foto = (m.group(1) if m and m.groups() else m.group(0)) if m else ""
-    atual = (soup.select_one("#corePriceDisplay_desktop_feature_div .priceToPay .a-offscreen")
-             or soup.select_one(".priceToPay .a-offscreen")
-             or soup.select_one("#corePrice_feature_div .a-price .a-offscreen")
-             or soup.select_one("#apex_desktop .a-price .a-offscreen")
-             or soup.select_one(".a-price:not(.a-text-price) .a-offscreen"))
-    antigo = (soup.select_one(".basisPrice .a-offscreen")
-              or soup.select_one(".a-price.a-text-price[data-a-strike] .a-offscreen")
-              or soup.select_one(".a-text-price .a-offscreen"))
-    preco, velho = _preco_texto(atual), _preco_texto(antigo)
+    preco = _primeiro_preco(soup, (
+        "#corePriceDisplay_desktop_feature_div .priceToPay .a-offscreen", ".priceToPay .a-offscreen",
+        "#corePrice_feature_div .a-price .a-offscreen", "#apex_desktop .a-price .a-offscreen",
+        ".a-price:not(.a-text-price) .a-offscreen"))
+    if preco is None:  # monta pelo "2.198" + "70" quando o texto escondido vem vazio
+        inteiro = soup.select_one(".priceToPay .a-price-whole") or soup.select_one(
+            ".a-price:not(.a-text-price) .a-price-whole")
+        if inteiro:
+            frac = inteiro.parent.select_one(".a-price-fraction")
+            txt = re.sub(r"[^\d.,]", "", inteiro.get_text()).rstrip(",.")
+            preco = _num_br(f"{txt},{frac.get_text(strip=True) if frac else '00'}")
+    velho = _primeiro_preco(soup, (".basisPrice .a-offscreen",
+                                   ".a-price.a-text-price[data-a-strike] .a-offscreen",
+                                   ".a-text-price .a-offscreen"))
     if preco is not None and velho is not None and velho <= preco:
         velho = None
     return nome, foto, preco, velho
@@ -114,8 +135,8 @@ def extrair(html: str, url_final: str = "") -> Produto | None:
 
 
 def buscar(url: str, timeout: int = 20) -> Produto | None:
-    """Tenta como computador e depois como celular; devolve o 1º que der certo."""
-    for ua in (UA_PC, UA):
+    """Lê como celular (a Amazon bloqueia a versão de computador com captcha)."""
+    for ua in (UA,):
         r = requests.get(url, headers={"User-Agent": ua, "Accept-Language": "pt-BR"},
                          timeout=timeout, allow_redirects=True)
         if r.status_code == 200:
