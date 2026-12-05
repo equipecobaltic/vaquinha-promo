@@ -26,13 +26,12 @@ avisa quando vale. Não vende nada: ela guarda o seu dinheiro.
 6. Mão de vaca aprova.
 7. Barato sem ser ruim.
 8. Achei, farejei, trouxe.
-9. Preço de ontem, hoje.
 10. Pechincha confirmada.
 11. Cofrinho feliz, vaca feliz.
 12. Promoção que vale o pasto.
 13. Guardei a notícia pra você.
 14. Bom, bonito e baratinho.
-15. Esse preço não se repete.
+15. Preço bom, vale conferir.
 16. Dá pra economizar aqui.
 17. Já conferi com a lupa.
 18. Pouco dinheiro, bom produto.

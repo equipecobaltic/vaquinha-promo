@@ -10,9 +10,9 @@ FRASES_RESERVA = [
     "Tá barato, vai por mim.", "Meu cofrinho aprovou.", "Preço de ontem, hoje.",
     "Não deixa pra depois.", "Achei, farejei, trouxe.", "Dinheiro no bolso, produto na mão.",
     "Esse eu levaria.", "A lupa não mente.", "Desconto de verdade.",
-    "Corre que acaba.", "Cofrinho feliz, vaca feliz.", "Promoção que vale o pasto.",
+    "Cofrinho feliz, vaca feliz.", "Promoção que vale o pasto.",
     "Mão de vaca aprova.", "Barato sem ser ruim.", "Guardei a notícia pra você.",
-    "Bom, bonito e baratinho.", "Pechincha confirmada.", "Esse preço não se repete.",
+    "Bom, bonito e baratinho.", "Pechincha confirmada.", "Preço bom, vale conferir.",
     "Dá pra economizar aqui.", "Já conferi a lupa.",
 ]
 
