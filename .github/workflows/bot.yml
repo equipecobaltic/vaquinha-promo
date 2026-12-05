@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/30 11-23,0-1 * * *"   # UTC; cobre 8h–22h de Brasília (o código filtra o horário)
   workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Teste: postar 1 item da fila agora, ignorando horário e limite"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,6 +31,7 @@ jobs:
       - name: Rodar um ciclo
         env:
           PYTHONPATH: src
+          FORCAR: ${{ inputs.forcar && '1' || '0' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_DONO_ID: ${{ secrets.TELEGRAM_DONO_ID }}
           TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL }}

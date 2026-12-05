@@ -36,3 +36,42 @@ def extrair_preco_do_texto(texto: str) -> float | None:
     if not m:
         return None
     return float(m.group(1).replace(".", "").replace(",", "."))
+
+
+_AMAZON_DP = re.compile(r"^(https?://[^/]+/(?:[^/]+/)?dp/[A-Z0-9]{10})", re.I)
+_MARCAS = ("🐮", "🛒", "💰", "👉", "link de afiliado")
+
+
+def limpar_url(url: str) -> str:
+    """Tira rastreadores (?crid=..., ref=...) do link. Amazon fica em .../dp/ASIN."""
+    m = _AMAZON_DP.match(url)
+    if m:
+        return m.group(1)
+    p = urlparse(url)
+    return f"{p.scheme}://{p.netloc}{p.path}"
+
+
+def nome_pelo_link(url: str) -> str:
+    """'.../Grand-Theft-Auto-VI-PlayStation/dp/B0..' -> 'Grand Theft Auto VI PlayStation'."""
+    partes = [x for x in urlparse(url).path.split("/") if x]
+    for i, x in enumerate(partes):
+        if x == "dp" and i > 0:
+            return partes[i - 1].replace("-", " ")
+    return partes[0].replace("-", " ") if partes else "Produto"
+
+
+def ler_legenda(texto: str) -> dict:
+    """Entende uma legenda de foto: link, preço, nome e gancho opcionais."""
+    links = achar_links(texto)
+    gancho, nome = "", ""
+    for linha in (texto or "").splitlines():
+        l = linha.strip()
+        if not l or URL_RE.search(l):
+            continue
+        if l.startswith("🐮"):
+            gancho = l.lstrip("🐮").strip()
+        elif any(m in l.lower() for m in _MARCAS) or extrair_preco_do_texto(l) is not None:
+            continue
+        elif not nome:
+            nome = l
+    return {"links": links, "preco": extrair_preco_do_texto(texto), "nome": nome, "gancho": gancho}

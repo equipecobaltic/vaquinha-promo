@@ -78,3 +78,18 @@ def test_extrair_produto_og_e_jsonld():
     p = produto.extrair(html)
     assert (p.nome, p.foto, p.preco) == ("Panela", "https://i/p.jpg", 89.90)
     assert produto.extrair("<html></html>") is None
+
+
+def test_legenda_de_foto_do_dono():
+    txt = ("🐮 Não deixa pra depois.\n\nGrand Theft Auto VI – PlayStation 5\n\n💰 R$ 417,57\n"
+           "🛒 Amazon\n👉 https://www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH?tag=X\n\n"
+           "Link de afiliado: o preço pode mudar a qualquer hora.")
+    d = parser.ler_legenda(txt)
+    assert d["preco"] == 417.57 and d["gancho"] == "Não deixa pra depois."
+    assert d["nome"] == "Grand Theft Auto VI – PlayStation 5" and len(d["links"]) == 1
+
+
+def test_limpar_url_amazon_e_nome_pelo_link():
+    u = "https://www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH/ref=sr_1_1?crid=3J&qid=1"
+    assert parser.limpar_url(u) == "https://www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH"
+    assert parser.nome_pelo_link(parser.limpar_url(u)) == "Grand Theft Auto VI PlayStation"
