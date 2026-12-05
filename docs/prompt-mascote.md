@@ -8,5 +8,4 @@ Cole em qualquer gerador de imagem (Canva, Gemini, ChatGPT, Midjourney etc.):
 > expressão esperta e simpática, corpo inteiro bem enquadrado com margem em volta
 > (nada cortado nas bordas), cofrinho bem visível, fundo liso verde-claro, sem texto.
 
-Ajustes da v2: recorte com margem (a v1 cortava) e cofrinho maior e inteiro.
-Salve o resultado em `assets/mascote-vaquinha-v2.png` e use como foto do canal e do bot.
+O mascote já está pronto em `assets/mascote-vaquinha.jpg` (enviado pelo dono); este prompt só serve se quiser refazer.
