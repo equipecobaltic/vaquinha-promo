@@ -93,3 +93,29 @@ def test_limpar_url_amazon_e_nome_pelo_link():
     u = "https://www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH/ref=sr_1_1?crid=3J&qid=1"
     assert parser.limpar_url(u) == "https://www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH"
     assert parser.nome_pelo_link(parser.limpar_url(u)) == "Grand Theft Auto VI PlayStation"
+
+
+def test_telegram_tenta_de_novo_quando_conexao_cai(monkeypatch):
+    import requests
+    from vaquinha import telegram
+    chamadas = []
+
+    class R:
+        def json(self):
+            return {"ok": True, "result": 1}
+
+    def falso(*a, **k):
+        chamadas.append(1)
+        if len(chamadas) < 3:
+            raise requests.ConnectionError("reset")
+        return R()
+
+    monkeypatch.setattr(telegram.requests, "post", falso)
+    monkeypatch.setattr(telegram.time, "sleep", lambda s: None)
+    assert telegram._chamar("getMe") == 1 and len(chamadas) == 3
+
+
+def test_responder_nao_derruba_o_ciclo(monkeypatch):
+    from vaquinha import telegram
+    monkeypatch.setattr(telegram, "_chamar", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x")))
+    telegram.responder(1, "oi")  # não deve levantar erro

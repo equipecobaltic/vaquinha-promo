@@ -118,7 +118,12 @@ def ciclo(agora: datetime | None = None):
         if SECO:
             print(legenda, "\n---")
         else:
-            telegram.publicar(legenda, foto)
+            try:
+                telegram.publicar(legenda, foto)
+            except RuntimeError as e:
+                print(f"[erro] não consegui publicar, volta pra fila: {e}")
+                est.dados["fila"].insert(0, item)
+                break
         est.registrar_post(chave)
     est.salvar()
     print(f"[ciclo] hoje={est.postados_hoje} fila={len(est.dados['fila'])}")
