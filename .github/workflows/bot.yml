@@ -9,6 +9,10 @@ on:
         description: "Teste: postar 1 item da fila agora, ignorando horário e limite"
         type: boolean
         default: false
+      testar_link:
+        description: "Teste de leitura: cole 1 ou mais links (separados por espaço). Não publica nada"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -28,7 +32,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Testar leitura de links
+        if: inputs.testar_link != ''
+        env:
+          PYTHONPATH: src
+          LINKS: ${{ inputs.testar_link }}
+        run: python -m vaquinha.testar $LINKS
       - name: Rodar um ciclo
+        if: inputs.testar_link == ''
         env:
           PYTHONPATH: src
           FORCAR: ${{ inputs.forcar && '1' || '0' }}
