@@ -1,0 +1,3 @@
+# Beleza (cremes, shampoo, barbeador...)
+# Um link por linha (Amazon, Mercado Livre...). Linhas com # são ignoradas.
+# O bot lê o preço do dia na hora de postar e não repete o mesmo produto por 14 dias.

@@ -151,3 +151,26 @@ def test_amazon_preco_vem_do_priceToPay_e_nunca_do_total_parcelado():
     assert p.preco == 2198.70
     sem = html.replace('class="priceToPay"', 'class="outro"')
     assert produto.extrair(sem, "https://www.amazon.com.br/dp/B0GVSY9479").preco is None
+
+
+def test_listas_adicionar_rodar_e_cooldown(tmp_path, monkeypatch):
+    from datetime import date
+    from vaquinha import listas
+    monkeypatch.setattr(config, "PASTA_LISTAS", str(tmp_path))
+    assert listas.achar_nicho("Celular") == "celulares" and listas.achar_nicho("maromba") == "suplementos"
+    assert listas.achar_nicho("xyz") is None
+    assert listas.adicionar("celulares", "https://www.amazon.com.br/a-b/dp/B000000001?ref=x")
+    assert not listas.adicionar("celulares", "https://www.amazon.com.br/dp/B000000001")  # mesmo produto
+    listas.adicionar("livros", "https://www.amazon.com.br/dp/B000000002")
+    est = estado.Estado(tmp_path / "e.json")
+    hoje = date(2026, 12, 5)
+    a = listas.proximo_item(est, hoje)
+    assert a["nicho"] == "celulares" and a["url"].endswith("/dp/B000000001")
+    listas.marcar(est, a["chave"], hoje)
+    b = listas.proximo_item(est, hoje)
+    assert b["nicho"] == "livros"            # roda entre os nichos
+    listas.marcar(est, b["chave"], hoje)
+    assert listas.proximo_item(est, hoje) is None            # os dois estão no intervalo
+    assert listas.proximo_item(est, date(2026, 12, 25))["nicho"] in ("celulares", "livros")
+    listas.marcar(est, a["chave"], hoje, falhou=True)        # falha: tenta de novo no dia seguinte
+    assert listas.proximo_item(est, date(2026, 12, 6)) is not None

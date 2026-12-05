@@ -82,3 +82,9 @@ def ler_legenda(texto: str) -> dict:
         if preco is not None and valor > preco:
             antigo = valor
     return {"links": links, "preco": preco, "preco_antigo": antigo, "nome": nome, "gancho": gancho}
+
+
+def chave_de(url: str) -> str:
+    """Identificador estável de um produto: domínio + caminho (sem rastreadores)."""
+    p = urlparse(limpar_url(url))
+    return f"{(p.hostname or '').lower()}{p.path.rstrip('/')}"

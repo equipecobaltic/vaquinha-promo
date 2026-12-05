@@ -1,22 +1,16 @@
 """Um ciclo do bot: lê mensagens, enche a fila, publica o que for devido."""
 import os
 from datetime import datetime
-from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
-from . import afiliado, agenda, config, formato, gancho, produto, shopee, telegram
+from . import afiliado, agenda, config, formato, gancho, listas, produto, shopee, telegram
 from .estado import Estado
-from .parser import achar_links, identificar_loja, ler_legenda, limpar_url, nome_pelo_link
+from .parser import achar_links, chave_de, identificar_loja, ler_legenda, limpar_url, nome_pelo_link
 
 FUSO = ZoneInfo("America/Sao_Paulo")
 NOMES_LOJA = {"amazon": "Amazon", "mercadolivre": "Mercado Livre", "shopee": "Shopee"}
 SECO = os.environ.get("DRY_RUN") == "1"   # não envia nada ao Telegram
 FORCAR = os.environ.get("FORCAR") == "1"  # teste: ignora horário e limite diário
-
-
-def chave_de(url: str) -> str:
-    p = urlparse(url)
-    return f"{(p.hostname or '').lower()}{p.path.rstrip('/')}"
 
 
 def ler_mensagens(est: Estado):
@@ -26,6 +20,10 @@ def ler_mensagens(est: Estado):
         chat = msg.get("chat", {}).get("id")
         if str(chat) != config.DONO_ID:
             continue  # ignora estranhos
+        texto = (msg.get("text") or "").strip()
+        if texto.startswith("/"):
+            _comando(chat, texto)
+            continue
         fotos = msg.get("photo")
         if fotos:
             _foto_manual(est, chat, fotos[-1]["file_id"], msg.get("caption", ""))
@@ -38,6 +36,30 @@ def ler_mensagens(est: Estado):
                 telegram.responder(chat, f"Na fila ({len(est.dados['fila'])}) 🐮")
             else:
                 telegram.responder(chat, "Esse já passou por aqui.")
+
+
+def _comando(chat, texto: str):
+    cmd, _, resto = texto.partition(" ")
+    cmd = cmd.split("@")[0].lower()
+    if cmd == "/listas":
+        telegram.responder(chat, "Listas por nicho:\n" + listas.resumo())
+    elif cmd == "/add":
+        nome, _, links_txt = resto.strip().partition(" ")
+        nicho = listas.achar_nicho(nome)
+        links = achar_links(links_txt)
+        if not nicho or not links:
+            telegram.responder(chat, "Use: /add <nicho> <link>\nNichos: " + ", ".join(listas.NICHOS))
+            return
+        novos = 0
+        for url in links:
+            if not identificar_loja(url):
+                telegram.responder(chat, f"Não conheço essa loja: {url}")
+            elif listas.adicionar(nicho, url):
+                novos += 1
+        total = len(listas.ler(nicho))
+        telegram.responder(chat, f"{novos} novo(s) em {listas.NICHOS[nicho]} ({total} no total) 🐮")
+    else:
+        telegram.responder(chat, "Comandos: /add <nicho> <link>  ·  /listas")
 
 
 def _foto_manual(est: Estado, chat, file_id: str, legenda: str):
@@ -73,7 +95,7 @@ def reabastecer_shopee(est: Estado, minimo: int = 6, quanto: int = 10):
         adicionados += est.enfileirar(o)
 
 
-def montar_item(item: dict) -> tuple[str, str | None, str] | None:
+def montar_item(item: dict) -> tuple[str, str | None, str, float | None] | None:
     """Devolve (legenda, foto, chave) ou None se não deu para ler o produto."""
     if "nome" in item:  # já veio pronto (Shopee)
         nome, foto, preco, antigo = item["nome"], item["foto"], item["preco"], item["preco_antigo"]
@@ -87,7 +109,7 @@ def montar_item(item: dict) -> tuple[str, str | None, str] | None:
         loja = NOMES_LOJA.get(item["loja"], "")
     legenda = formato.montar_legenda(nome, preco, antigo, link,
                                      item.get("gancho") or gancho.gerar(nome), loja)
-    return legenda, foto, item["chave"]
+    return legenda, foto, item["chave"], preco
 
 
 def ciclo(agora: datetime | None = None):
@@ -98,9 +120,18 @@ def ciclo(agora: datetime | None = None):
         ler_mensagens(est)
     reabastecer_shopee(est)
 
-    n = (min(1, len(est.dados["fila"])) if FORCAR else
-         agenda.posts_neste_ciclo(agora, est.postados_hoje, len(est.dados["fila"]), config.LIMITE_DIA))
-    for _ in range(n):
+    hoje = agora.date()
+    if FORCAR:
+        n = 1
+    else:  # conta também o que as listas podem fornecer
+        n = agenda.posts_neste_ciclo(agora, est.postados_hoje, len(est.dados["fila"]) + 2, config.LIMITE_DIA)
+    postados, tentativas = 0, 0
+    while postados < n and tentativas < n + 4:  # item que falha não gasta a vaga do ciclo
+        tentativas += 1
+        if not est.dados["fila"]:  # nada seu na fila: vai para as listas
+            novo = listas.proximo_item(est, hoje)
+            if novo:
+                est.enfileirar_lista(novo)
         item = est.proximo()
         if not item:
             break
@@ -109,12 +140,17 @@ def ciclo(agora: datetime | None = None):
         except Exception as e:  # noqa: BLE001
             print(f"[erro] {item.get('url') or item['chave']}: {e}")
             pronto = None
+        if pronto and item.get("da_lista") and pronto[3] is None:
+            print(f"[lista] sem preço, não posto: {item['url']}")
+            pronto = None  # produto de lista só sai com o preço do dia
         if not pronto:
-            if not SECO and config.DONO_ID:
+            if item.get("da_lista"):
+                listas.marcar(est, item["chave"], hoje, falhou=True)
+            if not SECO and not item.get("da_lista") and config.DONO_ID:
                 telegram.responder(config.DONO_ID,
                                    f"Não consegui ler esse produto: {item.get('url', item['chave'])}")
             continue
-        legenda, foto, chave = pronto
+        legenda, foto, chave, _preco = pronto
         if SECO:
             print(legenda, "\n---")
         else:
@@ -124,7 +160,10 @@ def ciclo(agora: datetime | None = None):
                 print(f"[erro] não consegui publicar, volta pra fila: {e}")
                 est.dados["fila"].insert(0, item)
                 break
+        if item.get("da_lista"):
+            listas.marcar(est, chave, hoje)
         est.registrar_post(chave)
+        postados += 1
     est.salvar()
     print(f"[ciclo] hoje={est.postados_hoje} fila={len(est.dados['fila'])}")
 

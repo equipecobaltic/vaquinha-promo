@@ -1,15 +1,17 @@
 """Estado persistente em JSON (fila, links já postados, contagem diária)."""
+import copy
 import json
 from datetime import date
 from pathlib import Path
 
-PADRAO = {"offset": 0, "fila": [], "postados": [], "dia": "", "postados_hoje": 0}
+PADRAO = {"offset": 0, "fila": [], "postados": [], "dia": "", "postados_hoje": 0,
+          "lista_post": {}, "nicho_idx": 0}
 
 
 class Estado:
     def __init__(self, caminho: str | Path):
         self.caminho = Path(caminho)
-        self.dados = dict(PADRAO)
+        self.dados = copy.deepcopy(PADRAO)
         if self.caminho.exists():
             self.dados.update(json.loads(self.caminho.read_text(encoding="utf-8")))
 
@@ -41,6 +43,13 @@ class Estado:
 
     def enfileirar(self, item: dict) -> bool:
         if self.ja_visto(item["chave"]):
+            return False
+        self.dados["fila"].append(item)
+        return True
+
+    def enfileirar_lista(self, item: dict) -> bool:
+        """Itens de lista podem repetir (com intervalo); só não podem estar já na fila."""
+        if any(i["chave"] == item["chave"] for i in self.dados["fila"]):
             return False
         self.dados["fila"].append(item)
         return True
