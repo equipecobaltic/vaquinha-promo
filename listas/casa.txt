@@ -2,7 +2,6 @@
 # Um link por linha (Amazon, Mercado Livre...). Linhas com # são ignoradas.
 # O bot lê o preço do dia na hora de postar e não repete o mesmo produto por 14 dias.
 https://www.amazon.com.br/dp/B0BZJDLT6Z
-https://www.amazon.com.br/dp/B0CDVN1BNP
 https://www.amazon.com.br/dp/B0DF3R5LQ4
 https://www.amazon.com.br/dp/B07JFTS6BS
 https://www.amazon.com.br/dp/B09W4NV4GK
