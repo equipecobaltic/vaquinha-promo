@@ -41,15 +41,24 @@ def _num(v) -> float | None:
         return None
 
 
+UA_PC = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+         "Chrome/124.0 Safari/537.36")
+_IMG_I = re.compile(r"https://m\.media-amazon\.com/images/I/[\w%+.-]+\.(?:jpg|png|webp)")
+
+
 def _preco_texto(tag) -> float | None:
     return extrair_preco_do_texto(tag.get_text(" ", strip=True)) if tag else None
 
 
 def _amazon(soup) -> tuple[str, str, float | None, float | None]:
     """Nome, foto, preço e preço antigo de uma página de produto da Amazon."""
-    t = soup.select_one("#productTitle")
+    t = soup.select_one("#productTitle") or soup.select_one("#title") or soup.select_one("h1")
     nome = t.get_text(" ", strip=True) if t else ""
-    img = soup.select_one("#landingImage") or soup.select_one("#imgBlkFront")
+    if not nome and soup.title:
+        nome = re.sub(r"^Amazon\.com\.br\s*:\s*", "", soup.title.get_text(strip=True))
+    img = (soup.select_one("#landingImage") or soup.select_one("#imgBlkFront")
+           or soup.select_one("#main-image") or soup.select_one("#imgTagWrapperId img")
+           or soup.select_one("img.a-dynamic-image"))
     foto = ""
     if img:
         foto = img.get("data-old-hires") or ""
@@ -59,6 +68,9 @@ def _amazon(soup) -> tuple[str, str, float | None, float | None]:
             except ValueError:
                 foto = ""
         foto = foto or img.get("src", "")
+    if not foto:  # última chance: a 1ª imagem grande do produto embutida na página
+        m = re.search(r'"hiRes"\s*:\s*"(https://[^"]+)"', str(soup)) or _IMG_I.search(str(soup))
+        foto = (m.group(1) if m and m.groups() else m.group(0)) if m else ""
     atual = (soup.select_one("#corePriceDisplay_desktop_feature_div .priceToPay .a-offscreen")
              or soup.select_one(".priceToPay .a-offscreen")
              or soup.select_one("#corePrice_feature_div .a-price .a-offscreen")
@@ -102,8 +114,12 @@ def extrair(html: str, url_final: str = "") -> Produto | None:
 
 
 def buscar(url: str, timeout: int = 20) -> Produto | None:
-    r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR"},
-                     timeout=timeout, allow_redirects=True)
-    if r.status_code != 200:
-        return None
-    return extrair(r.text, r.url)
+    """Tenta como computador e depois como celular; devolve o 1º que der certo."""
+    for ua in (UA_PC, UA):
+        r = requests.get(url, headers={"User-Agent": ua, "Accept-Language": "pt-BR"},
+                         timeout=timeout, allow_redirects=True)
+        if r.status_code == 200:
+            p = extrair(r.text, r.url)
+            if p:
+                return p
+    return None
