@@ -54,7 +54,7 @@ def _foto_manual(est: Estado, chat, file_id: str, legenda: str):
         return
     limpo = limpar_url(url)
     item = {"chave": chave_de(limpo), "nome": dados["nome"] or nome_pelo_link(limpo),
-            "foto": file_id, "preco": dados["preco"], "preco_antigo": None,
+            "foto": file_id, "preco": dados["preco"], "preco_antigo": dados["preco_antigo"],
             "link": afiliado.aplicar(loja, limpo), "loja": NOMES_LOJA.get(loja, ""),
             "gancho": dados["gancho"]}
     if est.enfileirar(item):

@@ -119,3 +119,12 @@ def test_responder_nao_derruba_o_ciclo(monkeypatch):
     from vaquinha import telegram
     monkeypatch.setattr(telegram, "_chamar", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x")))
     telegram.responder(1, "oi")  # não deve levantar erro
+
+
+def test_legenda_com_preco_antigo():
+    txt = ("🐮 Desconto de verdade.\n\nSamsung Galaxy A57 5G 256GB\n\n💰 R$ 2.198,70\n"
+           "De R$ 3.999,00\n🛒 Amazon\n👉 https://www.amazon.com.br/x/dp/B0H6KT2RWH")
+    d = parser.ler_legenda(txt)
+    assert d["preco"] == 2198.70 and d["preco_antigo"] == 3999.00
+    assert d["nome"] == "Samsung Galaxy A57 5G 256GB"
+    assert parser.ler_legenda("R$ 50,00 https://x.co/a")["preco_antigo"] is None

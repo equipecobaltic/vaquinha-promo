@@ -74,4 +74,11 @@ def ler_legenda(texto: str) -> dict:
             continue
         elif not nome:
             nome = l
-    return {"links": links, "preco": extrair_preco_do_texto(texto), "nome": nome, "gancho": gancho}
+    preco = extrair_preco_do_texto(texto)
+    antigo = None
+    m = re.search(r"(?:\bde|antes|era)\s*:?\s*R\$\s*([\d.]+(?:,\d{1,2})?)", texto or "", re.I)
+    if m:
+        valor = float(m.group(1).replace(".", "").replace(",", "."))
+        if preco is not None and valor > preco:
+            antigo = valor
+    return {"links": links, "preco": preco, "preco_antigo": antigo, "nome": nome, "gancho": gancho}
