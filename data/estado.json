@@ -3,8 +3,17 @@
  "fila": [],
  "postados": [
   "www.amazon.com.br/Grand-Theft-Auto-VI-PlayStation/dp/B0H6KT2RWH",
-  "www.amazon.com.br/Celular-Samsung-Atualiza%C3%A7%C3%B5es-Android-Seguran%C3%A7a/dp/B0GVSY9479"
+  "www.amazon.com.br/Celular-Samsung-Atualiza%C3%A7%C3%B5es-Android-Seguran%C3%A7a/dp/B0GVSY9479",
+  "www.amazon.com.br/dp/B001SK2FEU",
+  "www.amazon.com.br/dp/B07DVJC66X"
  ],
  "dia": "2026-12-05",
- "postados_hoje": 2
+ "postados_hoje": 4,
+ "lista_post": {
+  "www.amazon.com.br/dp/B0FPPCBRML": "2026-11-22",
+  "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
+  "www.amazon.com.br/dp/B07JFTS6BS": "2026-11-22",
+  "www.amazon.com.br/dp/B07DVJC66X": "2026-12-05"
+ },
+ "nicho_idx": 4
 }
