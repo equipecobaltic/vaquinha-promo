@@ -14,7 +14,7 @@
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-11-22",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
-  "www.amazon.com.br/dp/B07JFTS6BS": "2026-11-22",
+  "www.amazon.com.br/dp/B07JFTS6BS": "2026-11-23",
   "www.amazon.com.br/dp/B07DVJC66X": "2026-12-05",
   "www.amazon.com.br/dp/8535214879": "2026-11-22",
   "www.amazon.com.br/dp/B07X94QLC3": "2026-11-22",
@@ -22,7 +22,7 @@
   "www.amazon.com.br/dp/B00DT3QNKQ": "2026-11-22",
   "www.amazon.com.br/dp/B0GH2MYVGG": "2026-11-22",
   "www.amazon.com.br/dp/B00NAH3GNI": "2026-11-22",
-  "www.amazon.com.br/dp/B09BXKDPR2": "2026-11-22",
+  "www.amazon.com.br/dp/B09BXKDPR2": "2026-11-23",
   "www.amazon.com.br/dp/6550970288": "2026-11-22",
   "www.amazon.com.br/dp/B00AECS9T8": "2026-11-22",
   "www.amazon.com.br/dp/B087CT8PWY": "2026-11-22",
@@ -46,9 +46,13 @@
   "www.amazon.com.br/dp/8550807567": "2026-11-22",
   "www.amazon.com.br/dp/B07XSKCZRS": "2026-11-22",
   "www.amazon.com.br/dp/B0C1Q9GJY4": "2026-11-22",
-  "www.amazon.com.br/dp/B0783ZKDHH": "2026-12-06"
+  "www.amazon.com.br/dp/B0783ZKDHH": "2026-12-06",
+  "www.amazon.com.br/dp/B0FSSS6RYV": "2026-11-23",
+  "www.amazon.com.br/dp/8584424482": "2026-11-23",
+  "www.amazon.com.br/dp/B07YL9WPJ3": "2026-11-23",
+  "www.amazon.com.br/dp/B0C2ZT6Y49": "2026-11-23"
  },
- "nicho_idx": 0,
+ "nicho_idx": 6,
  "ganchos": [
   "A lupa também lê esse.",
   "Autocuidado sem gastar demais."
