@@ -13,10 +13,11 @@
   "www.amazon.com.br/dp/B0BW11TKMP",
   "www.amazon.com.br/dp/B0CJ9YJYHS",
   "www.amazon.com.br/dp/B00AECS9T8",
-  "www.amazon.com.br/dp/B004HCJWEC"
+  "www.amazon.com.br/dp/B004HCJWEC",
+  "www.amazon.com.br/dp/B087CT8PWY"
  ],
- "dia": "2026-12-06",
- "postados_hoje": 7,
+ "dia": "2026-12-07",
+ "postados_hoje": 1,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-11-23",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -31,7 +32,7 @@
   "www.amazon.com.br/dp/B09BXKDPR2": "2026-11-23",
   "www.amazon.com.br/dp/6550970288": "2026-11-23",
   "www.amazon.com.br/dp/B00AECS9T8": "2026-12-06",
-  "www.amazon.com.br/dp/B087CT8PWY": "2026-11-23",
+  "www.amazon.com.br/dp/B087CT8PWY": "2026-12-07",
   "www.amazon.com.br/dp/B004HCJWEC": "2026-12-06",
   "www.amazon.com.br/dp/B0DJFRYWK8": "2026-12-06",
   "www.amazon.com.br/dp/B09W4NV4GK": "2026-11-23",
@@ -78,7 +79,7 @@
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-11-23",
   "www.amazon.com.br/dp/B093CMLNL3": "2026-11-23"
  },
- "nicho_idx": 5,
+ "nicho_idx": 6,
  "ganchos": [
   "A lupa também lê esse.",
   "Autocuidado sem gastar demais.",
@@ -87,6 +88,7 @@
   "Pra despensa, de olho no preço.",
   "Cafezinho com preço bom.",
   "Pra adoçar o dia gastando pouco.",
-  "A lupa aprovou esse cuidado."
+  "A lupa aprovou esse cuidado.",
+  "A lupa confirmou o desconto."
  ]
 }
