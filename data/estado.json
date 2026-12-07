@@ -14,23 +14,24 @@
   "www.amazon.com.br/dp/B0CJ9YJYHS",
   "www.amazon.com.br/dp/B00AECS9T8",
   "www.amazon.com.br/dp/B004HCJWEC",
-  "www.amazon.com.br/dp/B087CT8PWY"
+  "www.amazon.com.br/dp/B087CT8PWY",
+  "www.amazon.com.br/dp/6550970288"
  ],
  "dia": "2026-12-07",
- "postados_hoje": 1,
+ "postados_hoje": 2,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-11-23",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
-  "www.amazon.com.br/dp/B07JFTS6BS": "2026-11-23",
+  "www.amazon.com.br/dp/B07JFTS6BS": "2026-11-24",
   "www.amazon.com.br/dp/B07DVJC66X": "2026-12-05",
   "www.amazon.com.br/dp/8535214879": "2026-11-22",
   "www.amazon.com.br/dp/B07X94QLC3": "2026-11-23",
   "www.amazon.com.br/dp/B0FHTVB7Y8": "2026-11-23",
-  "www.amazon.com.br/dp/B00DT3QNKQ": "2026-11-23",
+  "www.amazon.com.br/dp/B00DT3QNKQ": "2026-11-24",
   "www.amazon.com.br/dp/B0GH2MYVGG": "2026-11-23",
   "www.amazon.com.br/dp/B00NAH3GNI": "2026-11-22",
-  "www.amazon.com.br/dp/B09BXKDPR2": "2026-11-23",
-  "www.amazon.com.br/dp/6550970288": "2026-11-23",
+  "www.amazon.com.br/dp/B09BXKDPR2": "2026-11-24",
+  "www.amazon.com.br/dp/6550970288": "2026-12-07",
   "www.amazon.com.br/dp/B00AECS9T8": "2026-12-06",
   "www.amazon.com.br/dp/B087CT8PWY": "2026-12-07",
   "www.amazon.com.br/dp/B004HCJWEC": "2026-12-06",
@@ -38,10 +39,10 @@
   "www.amazon.com.br/dp/B09W4NV4GK": "2026-11-23",
   "www.amazon.com.br/dp/B09BXN1QHD": "2026-11-23",
   "www.amazon.com.br/dp/6555114185": "2026-11-23",
-  "www.amazon.com.br/dp/B00P9VQCXY": "2026-11-23",
+  "www.amazon.com.br/dp/B00P9VQCXY": "2026-11-24",
   "www.amazon.com.br/dp/B08H71MRVB": "2026-11-23",
   "www.amazon.com.br/dp/B00IA0JINW": "2026-11-23",
-  "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-11-23",
+  "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-11-24",
   "www.amazon.com.br/dp/B0CQKKRWMQ": "2026-11-23",
   "www.amazon.com.br/dp/B0CMXQGND5": "2026-11-23",
   "www.amazon.com.br/dp/6585168097": "2026-12-05",
@@ -79,7 +80,7 @@
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-11-23",
   "www.amazon.com.br/dp/B093CMLNL3": "2026-11-23"
  },
- "nicho_idx": 6,
+ "nicho_idx": 5,
  "ganchos": [
   "A lupa também lê esse.",
   "Autocuidado sem gastar demais.",
@@ -89,6 +90,7 @@
   "Cafezinho com preço bom.",
   "Pra adoçar o dia gastando pouco.",
   "A lupa aprovou esse cuidado.",
-  "A lupa confirmou o desconto."
+  "A lupa confirmou o desconto.",
+  "Desconto de verdade."
  ]
 }
