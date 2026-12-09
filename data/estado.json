@@ -26,10 +26,11 @@
   "www.amazon.com.br/dp/B079VXP6B6",
   "www.amazon.com.br/dp/B07C56GRM1",
   "www.amazon.com.br/dp/B0GKQTCXL8",
-  "www.amazon.com.br/dp/B0GVSY9479"
+  "www.amazon.com.br/dp/B0GVSY9479",
+  "www.amazon.com.br/dp/B0DJDP72D6"
  ],
  "dia": "2026-12-09",
- "postados_hoje": 5,
+ "postados_hoje": 6,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-11-26",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -84,14 +85,14 @@
   "www.amazon.com.br/dp/B0FY6Z7K5W": "2026-12-06",
   "www.amazon.com.br/dp/B07DFYH99Z": "2026-11-26",
   "www.amazon.com.br/dp/B0BW11TKMP": "2026-12-06",
-  "www.amazon.com.br/dp/B0H6KT2RWH": "2026-11-25",
+  "www.amazon.com.br/dp/B0H6KT2RWH": "2026-11-26",
   "www.amazon.com.br/dp/B07GQYB3X6": "2026-11-26",
   "www.amazon.com.br/dp/B0CJ9YJYHS": "2026-12-06",
-  "www.amazon.com.br/dp/B08SX3NS2Y": "2026-11-25",
-  "www.amazon.com.br/dp/B0DJDP72D6": "2026-11-25",
-  "www.amazon.com.br/dp/B093CMLNL3": "2026-11-25"
+  "www.amazon.com.br/dp/B08SX3NS2Y": "2026-11-26",
+  "www.amazon.com.br/dp/B0DJDP72D6": "2026-12-09",
+  "www.amazon.com.br/dp/B093CMLNL3": "2026-11-26"
  },
- "nicho_idx": 1,
+ "nicho_idx": 0,
  "ganchos": [
   "A lupa também lê esse.",
   "Autocuidado sem gastar demais.",
@@ -113,6 +114,7 @@
   "Preço caiu, cofrinho sorriu.",
   "Rotina de beleza sem susto.",
   "Celular novo sem pesar no bolso.",
-  "O bolso aguenta esse celular."
+  "O bolso aguenta esse celular.",
+  "Capricho barato pra despensa."
  ]
 }
