@@ -22,10 +22,11 @@
   "www.amazon.com.br/dp/B08951F8JT",
   "www.amazon.com.br/dp/8584424482",
   "www.amazon.com.br/dp/B09W4NV4GK",
-  "www.amazon.com.br/dp/B0FR5GGGWD"
+  "www.amazon.com.br/dp/B0FR5GGGWD",
+  "www.amazon.com.br/dp/B079VXP6B6"
  ],
  "dia": "2026-12-09",
- "postados_hoje": 1,
+ "postados_hoje": 2,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-11-26",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -59,18 +60,18 @@
   "www.amazon.com.br/dp/B0FR5GGGWD": "2026-12-09",
   "www.amazon.com.br/dp/B0DF3R5LQ4": "2026-11-26",
   "www.amazon.com.br/dp/8550807567": "2026-12-07",
-  "www.amazon.com.br/dp/B07XSKCZRS": "2026-11-25",
+  "www.amazon.com.br/dp/B07XSKCZRS": "2026-11-26",
   "www.amazon.com.br/dp/B0C1Q9GJY4": "2026-11-26",
   "www.amazon.com.br/dp/B0783ZKDHH": "2026-12-06",
-  "www.amazon.com.br/dp/B0FSSS6RYV": "2026-11-25",
+  "www.amazon.com.br/dp/B0FSSS6RYV": "2026-11-26",
   "www.amazon.com.br/dp/8584424482": "2026-12-08",
-  "www.amazon.com.br/dp/B07YL9WPJ3": "2026-11-25",
-  "www.amazon.com.br/dp/B0C2ZT6Y49": "2026-11-25",
+  "www.amazon.com.br/dp/B07YL9WPJ3": "2026-11-26",
+  "www.amazon.com.br/dp/B0C2ZT6Y49": "2026-11-26",
   "www.amazon.com.br/dp/B079VPMXHF": "2026-12-07",
-  "www.amazon.com.br/dp/B0FTP4X8Z2": "2026-11-25",
+  "www.amazon.com.br/dp/B0FTP4X8Z2": "2026-11-26",
   "www.amazon.com.br/dp/B088RK3B8G": "2026-11-25",
   "www.amazon.com.br/dp/B0CM9VHGY7": "2026-11-25",
-  "www.amazon.com.br/dp/B079VXP6B6": "2026-11-25",
+  "www.amazon.com.br/dp/B079VXP6B6": "2026-12-09",
   "www.amazon.com.br/dp/B0GKQTCXL8": "2026-11-25",
   "www.amazon.com.br/dp/B08951F8JT": "2026-12-07",
   "www.amazon.com.br/dp/B0FWRGKTBX": "2026-11-25",
@@ -87,7 +88,7 @@
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-11-25",
   "www.amazon.com.br/dp/B093CMLNL3": "2026-11-25"
  },
- "nicho_idx": 0,
+ "nicho_idx": 5,
  "ganchos": [
   "A lupa também lê esse.",
   "Autocuidado sem gastar demais.",
@@ -105,6 +106,7 @@
   "Comer bem sem gastar demais.",
   "Mais um para a estante.",
   "Pro lar, de olho no bolso.",
-  "Smartphone que cabe no bolso."
+  "Smartphone que cabe no bolso.",
+  "Preço caiu, cofrinho sorriu."
  ]
 }
