@@ -28,17 +28,18 @@
   "www.amazon.com.br/dp/B0GKQTCXL8",
   "www.amazon.com.br/dp/B0GVSY9479",
   "www.amazon.com.br/dp/B0DJDP72D6",
-  "www.amazon.com.br/dp/B0CQKKRWMQ"
+  "www.amazon.com.br/dp/B0CQKKRWMQ",
+  "www.amazon.com.br/dp/B010166VLY"
  ],
  "dia": "2026-12-11",
- "postados_hoje": 0,
+ "postados_hoje": 1,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-11-28",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
   "www.amazon.com.br/dp/B07JFTS6BS": "2026-11-28",
   "www.amazon.com.br/dp/B07DVJC66X": "2026-12-05",
   "www.amazon.com.br/dp/8535214879": "2026-11-22",
-  "www.amazon.com.br/dp/B07X94QLC3": "2026-11-27",
+  "www.amazon.com.br/dp/B07X94QLC3": "2026-11-28",
   "www.amazon.com.br/dp/B0FHTVB7Y8": "2026-11-27",
   "www.amazon.com.br/dp/B00DT3QNKQ": "2026-11-28",
   "www.amazon.com.br/dp/B0GH2MYVGG": "2026-11-27",
@@ -57,18 +58,18 @@
   "www.amazon.com.br/dp/B00IA0JINW": "2026-11-28",
   "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-11-28",
   "www.amazon.com.br/dp/B0CQKKRWMQ": "2026-12-10",
-  "www.amazon.com.br/dp/B0CMXQGND5": "2026-11-27",
+  "www.amazon.com.br/dp/B0CMXQGND5": "2026-11-28",
   "www.amazon.com.br/dp/6585168097": "2026-12-05",
   "www.amazon.com.br/dp/B076BD6NM7": "2026-11-28",
   "www.amazon.com.br/dp/B08R8DT7X6": "2026-11-28",
-  "www.amazon.com.br/dp/B010166VLY": "2026-11-27",
+  "www.amazon.com.br/dp/B010166VLY": "2026-12-11",
   "www.amazon.com.br/dp/B0FR5GGGWD": "2026-12-09",
   "www.amazon.com.br/dp/B0DF3R5LQ4": "2026-11-28",
   "www.amazon.com.br/dp/8550807567": "2026-12-07",
   "www.amazon.com.br/dp/B07XSKCZRS": "2026-11-27",
-  "www.amazon.com.br/dp/B0C1Q9GJY4": "2026-11-27",
+  "www.amazon.com.br/dp/B0C1Q9GJY4": "2026-11-28",
   "www.amazon.com.br/dp/B0783ZKDHH": "2026-12-06",
-  "www.amazon.com.br/dp/B0FSSS6RYV": "2026-11-27",
+  "www.amazon.com.br/dp/B0FSSS6RYV": "2026-11-28",
   "www.amazon.com.br/dp/8584424482": "2026-12-08",
   "www.amazon.com.br/dp/B07YL9WPJ3": "2026-11-27",
   "www.amazon.com.br/dp/B0C2ZT6Y49": "2026-11-27",
@@ -84,7 +85,7 @@
   "www.amazon.com.br/dp/B0GVSY9479": "2026-12-09",
   "www.amazon.com.br/dp/B0911WXKCD": "2026-11-27",
   "www.amazon.com.br/dp/B0FY6Z7K5W": "2026-12-06",
-  "www.amazon.com.br/dp/B07DFYH99Z": "2026-11-27",
+  "www.amazon.com.br/dp/B07DFYH99Z": "2026-11-28",
   "www.amazon.com.br/dp/B0BW11TKMP": "2026-12-06",
   "www.amazon.com.br/dp/B0H6KT2RWH": "2026-11-27",
   "www.amazon.com.br/dp/B07GQYB3X6": "2026-11-27",
@@ -93,7 +94,7 @@
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-12-09",
   "www.amazon.com.br/dp/B093CMLNL3": "2026-11-27"
  },
- "nicho_idx": 6,
+ "nicho_idx": 0,
  "ganchos": [
   "A lupa também lê esse.",
   "Autocuidado sem gastar demais.",
@@ -117,6 +118,7 @@
   "Celular novo sem pesar no bolso.",
   "O bolso aguenta esse celular.",
   "Capricho barato pra despensa.",
-  "Praticidade em casa sem exagero."
+  "Praticidade em casa sem exagero.",
+  "Cabelo bonito, carteira tranquila."
  ]
 }
