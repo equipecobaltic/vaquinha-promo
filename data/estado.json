@@ -34,10 +34,11 @@
   "www.amazon.com.br/dp/B076BD6NM7",
   "www.amazon.com.br/dp/B07X94QLC3",
   "www.amazon.com.br/dp/B0DJFRYWK8",
-  "www.amazon.com.br/dp/B0783ZKDHH"
+  "www.amazon.com.br/dp/B0783ZKDHH",
+  "www.amazon.com.br/dp/B0BW11TKMP"
  ],
  "dia": "2026-12-20",
- "postados_hoje": 2,
+ "postados_hoje": 3,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-12-07",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -45,9 +46,9 @@
   "www.amazon.com.br/dp/B07DVJC66X": "2026-12-07",
   "www.amazon.com.br/dp/8535214879": "2026-11-22",
   "www.amazon.com.br/dp/B07X94QLC3": "2026-12-16",
-  "www.amazon.com.br/dp/B0FHTVB7Y8": "2026-12-06",
+  "www.amazon.com.br/dp/B0FHTVB7Y8": "2026-12-07",
   "www.amazon.com.br/dp/B00DT3QNKQ": "2026-12-07",
-  "www.amazon.com.br/dp/B0GH2MYVGG": "2026-12-06",
+  "www.amazon.com.br/dp/B0GH2MYVGG": "2026-12-07",
   "www.amazon.com.br/dp/B00NAH3GNI": "2026-11-22",
   "www.amazon.com.br/dp/B09BXKDPR2": "2026-12-07",
   "www.amazon.com.br/dp/6550970288": "2026-12-07",
@@ -88,18 +89,18 @@
   "www.amazon.com.br/dp/B0FWRGKTBX": "2026-12-06",
   "www.amazon.com.br/dp/B07C56GRM1": "2026-12-09",
   "www.amazon.com.br/dp/B0GVSY9479": "2026-12-09",
-  "www.amazon.com.br/dp/B0911WXKCD": "2026-12-06",
+  "www.amazon.com.br/dp/B0911WXKCD": "2026-12-07",
   "www.amazon.com.br/dp/B0FY6Z7K5W": "2026-12-06",
   "www.amazon.com.br/dp/B07DFYH99Z": "2026-12-07",
-  "www.amazon.com.br/dp/B0BW11TKMP": "2026-12-06",
+  "www.amazon.com.br/dp/B0BW11TKMP": "2026-12-20",
   "www.amazon.com.br/dp/B0H6KT2RWH": "2026-12-06",
-  "www.amazon.com.br/dp/B07GQYB3X6": "2026-12-06",
+  "www.amazon.com.br/dp/B07GQYB3X6": "2026-12-07",
   "www.amazon.com.br/dp/B0CJ9YJYHS": "2026-12-06",
-  "www.amazon.com.br/dp/B08SX3NS2Y": "2026-12-06",
+  "www.amazon.com.br/dp/B08SX3NS2Y": "2026-12-07",
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-12-09",
   "www.amazon.com.br/dp/B093CMLNL3": "2026-12-06"
  },
- "nicho_idx": 6,
+ "nicho_idx": 5,
  "ganchos": [
   "A lupa também lê esse.",
   "Autocuidado sem gastar demais.",
@@ -129,6 +130,7 @@
   "Mata a vontade, poupa o bolso.",
   "Gostoso e sem pesar na conta.",
   "Troca de celular sem drama.",
-  "Beleza com preço de vaca."
+  "Beleza com preço de vaca.",
+  "Despensa cheia, bolso tranquilo."
  ]
 }
