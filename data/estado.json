@@ -36,10 +36,12 @@
   "www.amazon.com.br/dp/B0DJFRYWK8",
   "www.amazon.com.br/dp/B0783ZKDHH",
   "www.amazon.com.br/dp/B0BW11TKMP",
-  "www.amazon.com.br/dp/B07DVJC66X"
+  "www.amazon.com.br/dp/B07DVJC66X",
+  "www.amazon.com.br/dp/6550970288",
+  "www.amazon.com.br/dp/B087CT8PWY"
  ],
  "dia": "2026-12-21",
- "postados_hoje": 1,
+ "postados_hoje": 3,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-12-07",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -52,9 +54,9 @@
   "www.amazon.com.br/dp/B0GH2MYVGG": "2026-12-07",
   "www.amazon.com.br/dp/B00NAH3GNI": "2026-11-22",
   "www.amazon.com.br/dp/B09BXKDPR2": "2026-12-07",
-  "www.amazon.com.br/dp/6550970288": "2026-12-07",
-  "www.amazon.com.br/dp/B00AECS9T8": "2026-12-07",
-  "www.amazon.com.br/dp/B087CT8PWY": "2026-12-07",
+  "www.amazon.com.br/dp/6550970288": "2026-12-21",
+  "www.amazon.com.br/dp/B00AECS9T8": "2026-12-08",
+  "www.amazon.com.br/dp/B087CT8PWY": "2026-12-21",
   "www.amazon.com.br/dp/B004HCJWEC": "2026-12-08",
   "www.amazon.com.br/dp/B0DJFRYWK8": "2026-12-20",
   "www.amazon.com.br/dp/B09W4NV4GK": "2026-12-08",
@@ -101,10 +103,8 @@
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-12-09",
   "www.amazon.com.br/dp/B093CMLNL3": "2026-12-07"
  },
- "nicho_idx": 3,
+ "nicho_idx": 6,
  "ganchos": [
-  "Autocuidado sem gastar demais.",
-  "Economia confirmada com a lupa.",
   "Desconto que a vaca aprova.",
   "Pra despensa, de olho no preço.",
   "Cafezinho com preço bom.",
@@ -132,6 +132,8 @@
   "Troca de celular sem drama.",
   "Beleza com preço de vaca.",
   "Despensa cheia, bolso tranquilo.",
-  "Ganho de massa sem perder dinheiro."
+  "Ganho de massa sem perder dinheiro.",
+  "Conhecimento que cabe no bolso.",
+  "Press start na economia."
  ]
 }
