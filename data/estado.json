@@ -35,15 +35,16 @@
   "www.amazon.com.br/dp/B07X94QLC3",
   "www.amazon.com.br/dp/B0DJFRYWK8",
   "www.amazon.com.br/dp/B0783ZKDHH",
-  "www.amazon.com.br/dp/B0BW11TKMP"
+  "www.amazon.com.br/dp/B0BW11TKMP",
+  "www.amazon.com.br/dp/B07DVJC66X"
  ],
- "dia": "2026-12-20",
- "postados_hoje": 3,
+ "dia": "2026-12-21",
+ "postados_hoje": 1,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-12-07",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
-  "www.amazon.com.br/dp/B07JFTS6BS": "2026-12-07",
-  "www.amazon.com.br/dp/B07DVJC66X": "2026-12-07",
+  "www.amazon.com.br/dp/B07JFTS6BS": "2026-12-08",
+  "www.amazon.com.br/dp/B07DVJC66X": "2026-12-21",
   "www.amazon.com.br/dp/8535214879": "2026-11-22",
   "www.amazon.com.br/dp/B07X94QLC3": "2026-12-16",
   "www.amazon.com.br/dp/B0FHTVB7Y8": "2026-12-07",
@@ -54,7 +55,7 @@
   "www.amazon.com.br/dp/6550970288": "2026-12-07",
   "www.amazon.com.br/dp/B00AECS9T8": "2026-12-07",
   "www.amazon.com.br/dp/B087CT8PWY": "2026-12-07",
-  "www.amazon.com.br/dp/B004HCJWEC": "2026-12-07",
+  "www.amazon.com.br/dp/B004HCJWEC": "2026-12-08",
   "www.amazon.com.br/dp/B0DJFRYWK8": "2026-12-20",
   "www.amazon.com.br/dp/B09W4NV4GK": "2026-12-08",
   "www.amazon.com.br/dp/B09BXN1QHD": "2026-12-07",
@@ -62,7 +63,7 @@
   "www.amazon.com.br/dp/B00P9VQCXY": "2026-12-07",
   "www.amazon.com.br/dp/B08H71MRVB": "2026-12-07",
   "www.amazon.com.br/dp/B00IA0JINW": "2026-12-07",
-  "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-12-07",
+  "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-12-08",
   "www.amazon.com.br/dp/B0CQKKRWMQ": "2026-12-10",
   "www.amazon.com.br/dp/B0CMXQGND5": "2026-12-12",
   "www.amazon.com.br/dp/6585168097": "2026-12-07",
@@ -100,9 +101,8 @@
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-12-09",
   "www.amazon.com.br/dp/B093CMLNL3": "2026-12-07"
  },
- "nicho_idx": 6,
+ "nicho_idx": 3,
  "ganchos": [
-  "A lupa também lê esse.",
   "Autocuidado sem gastar demais.",
   "Economia confirmada com a lupa.",
   "Desconto que a vaca aprova.",
@@ -131,6 +131,7 @@
   "Gostoso e sem pesar na conta.",
   "Troca de celular sem drama.",
   "Beleza com preço de vaca.",
-  "Despensa cheia, bolso tranquilo."
+  "Despensa cheia, bolso tranquilo.",
+  "Ganho de massa sem perder dinheiro."
  ]
 }
