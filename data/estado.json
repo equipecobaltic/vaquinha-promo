@@ -40,10 +40,12 @@
   "www.amazon.com.br/dp/6550970288",
   "www.amazon.com.br/dp/B087CT8PWY",
   "www.amazon.com.br/dp/6555114185",
-  "www.amazon.com.br/dp/6585168097"
+  "www.amazon.com.br/dp/6585168097",
+  "www.amazon.com.br/dp/B079VPMXHF",
+  "www.amazon.com.br/dp/8550807567"
  ],
  "dia": "2026-12-21",
- "postados_hoje": 5,
+ "postados_hoje": 7,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-12-08",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -72,20 +74,20 @@
   "www.amazon.com.br/dp/B0CMXQGND5": "2026-12-12",
   "www.amazon.com.br/dp/6585168097": "2026-12-21",
   "www.amazon.com.br/dp/B076BD6NM7": "2026-12-15",
-  "www.amazon.com.br/dp/B08R8DT7X6": "2026-12-07",
+  "www.amazon.com.br/dp/B08R8DT7X6": "2026-12-08",
   "www.amazon.com.br/dp/B010166VLY": "2026-12-11",
   "www.amazon.com.br/dp/B0FR5GGGWD": "2026-12-09",
   "www.amazon.com.br/dp/B0DF3R5LQ4": "2026-12-08",
-  "www.amazon.com.br/dp/8550807567": "2026-12-07",
-  "www.amazon.com.br/dp/B07XSKCZRS": "2026-12-07",
+  "www.amazon.com.br/dp/8550807567": "2026-12-21",
+  "www.amazon.com.br/dp/B07XSKCZRS": "2026-12-08",
   "www.amazon.com.br/dp/B0C1Q9GJY4": "2026-12-07",
   "www.amazon.com.br/dp/B0783ZKDHH": "2026-12-20",
   "www.amazon.com.br/dp/B0FSSS6RYV": "2026-12-08",
   "www.amazon.com.br/dp/8584424482": "2026-12-08",
   "www.amazon.com.br/dp/B07YL9WPJ3": "2026-12-07",
   "www.amazon.com.br/dp/B0C2ZT6Y49": "2026-12-07",
-  "www.amazon.com.br/dp/B079VPMXHF": "2026-12-07",
-  "www.amazon.com.br/dp/B0FTP4X8Z2": "2026-12-07",
+  "www.amazon.com.br/dp/B079VPMXHF": "2026-12-21",
+  "www.amazon.com.br/dp/B0FTP4X8Z2": "2026-12-08",
   "www.amazon.com.br/dp/B088RK3B8G": "2026-12-07",
   "www.amazon.com.br/dp/B0CM9VHGY7": "2026-12-07",
   "www.amazon.com.br/dp/B079VXP6B6": "2026-12-09",
@@ -107,8 +109,6 @@
  },
  "nicho_idx": 4,
  "ganchos": [
-  "Cafezinho com preço bom.",
-  "Pra adoçar o dia gastando pouco.",
   "A lupa aprovou esse cuidado.",
   "A lupa confirmou o desconto.",
   "Desconto de verdade.",
@@ -136,6 +136,8 @@
   "Conhecimento que cabe no bolso.",
   "Press start na economia.",
   "Uma boa leitura sem gastar muito.",
-  "Investir em leitura, sem exagero."
+  "Investir em leitura, sem exagero.",
+  "Economia confirmada com a lupa.",
+  "Leitura boa, cofrinho feliz."
  ]
 }
