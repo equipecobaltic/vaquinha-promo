@@ -44,19 +44,20 @@
   "www.amazon.com.br/dp/B079VPMXHF",
   "www.amazon.com.br/dp/8550807567",
   "www.amazon.com.br/dp/B08951F8JT",
-  "www.amazon.com.br/dp/8584424482"
+  "www.amazon.com.br/dp/8584424482",
+  "www.amazon.com.br/dp/B09W4NV4GK"
  ],
  "dia": "2026-12-22",
- "postados_hoje": 1,
+ "postados_hoje": 2,
  "lista_post": {
-  "www.amazon.com.br/dp/B0FPPCBRML": "2026-12-08",
+  "www.amazon.com.br/dp/B0FPPCBRML": "2026-12-09",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
   "www.amazon.com.br/dp/B07JFTS6BS": "2026-12-09",
   "www.amazon.com.br/dp/B07DVJC66X": "2026-12-21",
   "www.amazon.com.br/dp/8535214879": "2026-11-22",
   "www.amazon.com.br/dp/B07X94QLC3": "2026-12-16",
   "www.amazon.com.br/dp/B0FHTVB7Y8": "2026-12-08",
-  "www.amazon.com.br/dp/B00DT3QNKQ": "2026-12-08",
+  "www.amazon.com.br/dp/B00DT3QNKQ": "2026-12-09",
   "www.amazon.com.br/dp/B0GH2MYVGG": "2026-12-08",
   "www.amazon.com.br/dp/B00NAH3GNI": "2026-11-22",
   "www.amazon.com.br/dp/B09BXKDPR2": "2026-12-09",
@@ -65,11 +66,11 @@
   "www.amazon.com.br/dp/B087CT8PWY": "2026-12-21",
   "www.amazon.com.br/dp/B004HCJWEC": "2026-12-09",
   "www.amazon.com.br/dp/B0DJFRYWK8": "2026-12-20",
-  "www.amazon.com.br/dp/B09W4NV4GK": "2026-12-08",
-  "www.amazon.com.br/dp/B09BXN1QHD": "2026-12-08",
+  "www.amazon.com.br/dp/B09W4NV4GK": "2026-12-22",
+  "www.amazon.com.br/dp/B09BXN1QHD": "2026-12-09",
   "www.amazon.com.br/dp/6555114185": "2026-12-21",
-  "www.amazon.com.br/dp/B00P9VQCXY": "2026-12-08",
-  "www.amazon.com.br/dp/B08H71MRVB": "2026-12-08",
+  "www.amazon.com.br/dp/B00P9VQCXY": "2026-12-09",
+  "www.amazon.com.br/dp/B08H71MRVB": "2026-12-09",
   "www.amazon.com.br/dp/B00IA0JINW": "2026-12-08",
   "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-12-09",
   "www.amazon.com.br/dp/B0CQKKRWMQ": "2026-12-10",
@@ -111,7 +112,6 @@
  },
  "nicho_idx": 5,
  "ganchos": [
-  "Desconto de verdade.",
   "Abaixo do preço de tabela.",
   "Ler custa menos que parece.",
   "Visual em dia, conta também.",
@@ -140,6 +140,7 @@
   "Economia confirmada com a lupa.",
   "Leitura boa, cofrinho feliz.",
   "Pra adoçar o dia gastando pouco.",
-  "A lupa também lê esse."
+  "A lupa também lê esse.",
+  "Casa em ordem, cofrinho também."
  ]
 }
