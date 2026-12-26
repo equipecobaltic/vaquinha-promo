@@ -47,10 +47,12 @@
   "www.amazon.com.br/dp/8584424482",
   "www.amazon.com.br/dp/B09W4NV4GK",
   "www.amazon.com.br/dp/B0CQKKRWMQ",
-  "www.amazon.com.br/dp/B0GKQTCXL8"
+  "www.amazon.com.br/dp/B0GKQTCXL8",
+  "www.amazon.com.br/dp/B079VXP6B6",
+  "www.amazon.com.br/dp/B0GVSY9479"
  ],
  "dia": "2026-12-26",
- "postados_hoje": 1,
+ "postados_hoje": 3,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-12-12",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -95,27 +97,25 @@
   "www.amazon.com.br/dp/B0FTP4X8Z2": "2026-12-10",
   "www.amazon.com.br/dp/B088RK3B8G": "2026-12-11",
   "www.amazon.com.br/dp/B0CM9VHGY7": "2026-12-11",
-  "www.amazon.com.br/dp/B079VXP6B6": "2026-12-09",
+  "www.amazon.com.br/dp/B079VXP6B6": "2026-12-26",
   "www.amazon.com.br/dp/B0GKQTCXL8": "2026-12-26",
   "www.amazon.com.br/dp/B08951F8JT": "2026-12-21",
   "www.amazon.com.br/dp/B0FWRGKTBX": "2026-12-12",
   "www.amazon.com.br/dp/B07C56GRM1": "2026-12-09",
-  "www.amazon.com.br/dp/B0GVSY9479": "2026-12-09",
+  "www.amazon.com.br/dp/B0GVSY9479": "2026-12-26",
   "www.amazon.com.br/dp/B0911WXKCD": "2026-12-11",
   "www.amazon.com.br/dp/B0FY6Z7K5W": "2026-12-13",
   "www.amazon.com.br/dp/B07DFYH99Z": "2026-12-10",
   "www.amazon.com.br/dp/B0BW11TKMP": "2026-12-20",
-  "www.amazon.com.br/dp/B0H6KT2RWH": "2026-12-08",
+  "www.amazon.com.br/dp/B0H6KT2RWH": "2026-12-13",
   "www.amazon.com.br/dp/B07GQYB3X6": "2026-12-11",
   "www.amazon.com.br/dp/B0CJ9YJYHS": "2026-12-12",
   "www.amazon.com.br/dp/B08SX3NS2Y": "2026-12-11",
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-12-09",
   "www.amazon.com.br/dp/B093CMLNL3": "2026-12-12"
  },
- "nicho_idx": 5,
+ "nicho_idx": 1,
  "ganchos": [
-  "Visual em dia, conta também.",
-  "Comer bem sem gastar demais.",
   "Mais um para a estante.",
   "Pro lar, de olho no bolso.",
   "Smartphone que cabe no bolso.",
@@ -143,6 +143,8 @@
   "A lupa também lê esse.",
   "Casa em ordem, cofrinho também.",
   "A casa agradece, o cofrinho também.",
-  "Desconto de verdade."
+  "Desconto de verdade.",
+  "Abaixo do preço de tabela.",
+  "Upgrade sem assaltar o cofrinho."
  ]
 }
