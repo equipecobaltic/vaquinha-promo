@@ -52,10 +52,11 @@
   "www.amazon.com.br/dp/B0GVSY9479",
   "www.amazon.com.br/dp/B07C56GRM1",
   "www.amazon.com.br/dp/B0FR5GGGWD",
-  "www.amazon.com.br/dp/B004HCJWEC"
+  "www.amazon.com.br/dp/B004HCJWEC",
+  "www.amazon.com.br/dp/B093CMLNL3"
  ],
  "dia": "2026-12-30",
- "postados_hoje": 1,
+ "postados_hoje": 2,
  "lista_post": {
   "www.amazon.com.br/dp/B0FPPCBRML": "2026-12-16",
   "www.amazon.com.br/dp/B001SK2FEU": "2026-12-05",
@@ -67,7 +68,7 @@
   "www.amazon.com.br/dp/B00DT3QNKQ": "2026-12-13",
   "www.amazon.com.br/dp/B0GH2MYVGG": "2026-12-15",
   "www.amazon.com.br/dp/B00NAH3GNI": "2026-11-22",
-  "www.amazon.com.br/dp/B09BXKDPR2": "2026-12-16",
+  "www.amazon.com.br/dp/B09BXKDPR2": "2026-12-17",
   "www.amazon.com.br/dp/6550970288": "2026-12-21",
   "www.amazon.com.br/dp/B00AECS9T8": "2026-12-16",
   "www.amazon.com.br/dp/B087CT8PWY": "2026-12-21",
@@ -76,10 +77,10 @@
   "www.amazon.com.br/dp/B09W4NV4GK": "2026-12-22",
   "www.amazon.com.br/dp/B09BXN1QHD": "2026-12-17",
   "www.amazon.com.br/dp/6555114185": "2026-12-21",
-  "www.amazon.com.br/dp/B00P9VQCXY": "2026-12-13",
-  "www.amazon.com.br/dp/B08H71MRVB": "2026-12-13",
+  "www.amazon.com.br/dp/B00P9VQCXY": "2026-12-17",
+  "www.amazon.com.br/dp/B08H71MRVB": "2026-12-17",
   "www.amazon.com.br/dp/B00IA0JINW": "2026-12-14",
-  "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-12-14",
+  "www.amazon.com.br/dp/B0DNRFGBQ4": "2026-12-17",
   "www.amazon.com.br/dp/B0CQKKRWMQ": "2026-12-24",
   "www.amazon.com.br/dp/B0CMXQGND5": "2026-12-16",
   "www.amazon.com.br/dp/6585168097": "2026-12-21",
@@ -87,7 +88,7 @@
   "www.amazon.com.br/dp/B08R8DT7X6": "2026-12-14",
   "www.amazon.com.br/dp/B010166VLY": "2026-12-15",
   "www.amazon.com.br/dp/B0FR5GGGWD": "2026-12-29",
-  "www.amazon.com.br/dp/B0DF3R5LQ4": "2026-12-16",
+  "www.amazon.com.br/dp/B0DF3R5LQ4": "2026-12-17",
   "www.amazon.com.br/dp/8550807567": "2026-12-21",
   "www.amazon.com.br/dp/B07XSKCZRS": "2026-12-14",
   "www.amazon.com.br/dp/B0C1Q9GJY4": "2026-12-14",
@@ -115,11 +116,10 @@
   "www.amazon.com.br/dp/B0CJ9YJYHS": "2026-12-17",
   "www.amazon.com.br/dp/B08SX3NS2Y": "2026-12-16",
   "www.amazon.com.br/dp/B0DJDP72D6": "2026-12-13",
-  "www.amazon.com.br/dp/B093CMLNL3": "2026-12-12"
+  "www.amazon.com.br/dp/B093CMLNL3": "2026-12-30"
  },
  "nicho_idx": 1,
  "ganchos": [
-  "Preço caiu, cofrinho sorriu.",
   "Rotina de beleza sem susto.",
   "Celular novo sem pesar no bolso.",
   "O bolso aguenta esse celular.",
@@ -148,6 +148,7 @@
   "Upgrade sem assaltar o cofrinho.",
   "Cuidado pessoal que cabe no bolso.",
   "Seu celular velho pede aposentadoria.",
-  "Pele e bolso agradecem."
+  "Pele e bolso agradecem.",
+  "Barba feita, bolso preservado."
  ]
 }
